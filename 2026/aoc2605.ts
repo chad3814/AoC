@@ -1,8 +1,4 @@
 import { argsToOptions, NotImplemented, Options, run } from "aoc-copilot";
-import "dot-env";
-import { DefaultMap, NumericDefaultMap } from "../utils/default-map";
-import { comboG } from "../utils/combinations";
-import { permutations } from "../utils/permutations";
 
 type AdditionalInfo = {
     [key: string]: string;
