@@ -1,5 +1,4 @@
 import { NotImplemented, run, logger } from "aoc-copilot";
-import { comboG, combos } from "../utils/combinations";
 
 type AdditionalInfo = {
     [key: string]: string;
