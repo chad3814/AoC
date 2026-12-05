@@ -19,12 +19,6 @@ export function combos<T>(arr: T[]): T[][] {
 }
 
 export function* comboG<T>(arr: T[]): Generator<T[]> {
-    if (arr.length === 0) {
-        return [];
-    }
-    if (arr.length === 1) {
-        return [arr[0]];
-    }
     for (let i = 0; i < arr.length; i++) {
         const item = arr[i];
         yield [item];
