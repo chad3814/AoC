@@ -51,9 +51,9 @@ export function make2dGraph<T>(
     joinFunc: (a: T, b: T, x1: number, y1: number, x2: number, y2: number, direction: Direction) => boolean
 ): Graph<T> {
     const graph = makeGraph<T>();
-    const nodes: (null|GraphNode<T>)[][] = new Array(values.length);
+    const nodes: (null|GraphNode<T>)[][] = Array.from({ length: values.length });
     for (let y = 0; y < values.length; y++) {
-        nodes[y] = new Array(values[y].length).fill(null);
+        nodes[y] = Array.from({ length: values[y].length }).fill(null);
     }
     for (let y = 0; y < values.length; y++) {
         for (let x = 0; x < values[y].length; x++) {
