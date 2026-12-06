@@ -19,7 +19,6 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
-    "aoc-copilot": "^1.7.16",
-    "dot-env": "^0.0.1"
+    "aoc-copilot": "^1.7.16"
   }
 }

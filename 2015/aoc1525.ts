@@ -1,20 +1,5 @@
-import { NotImplemented, Options, run } from "aoc-copilot";
-
-type AdditionalInfo = {
-    [key: string]: string;
-};
-
-export async function solve(
-    input: string[],
-    part: number,
-    _test: boolean,
-    _additionalInfo?: AdditionalInfo,
-): Promise<string | number> {
-    if (part === 1) {
-        throw new NotImplemented('Not Implemented');
-    }
-    throw new NotImplemented('Not Implemented');
-}
+import { Options, run } from "aoc-copilot";
+import { solve } from "./aoc1525-solve";
 
 const options: Options = {};
 const args: string[] = process.argv.splice(2);
