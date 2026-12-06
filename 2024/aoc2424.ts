@@ -171,7 +171,7 @@ export async function solve(
     console.log('  z:', zVal.toString(2).padStart(46, '0'));
 
     const x0 = wires.get('x00')!;
-    const _y0 = wires.get('y00')!;
+    // const y0 = wires.get('y00')!;
     const z0 = wires.get('z00')!;
     const xor0 = x0.output.find(
         g => g instanceof XOR
