@@ -24,6 +24,10 @@ export class GraphNode<T> implements Memoable {
         return this._exits.values();
     }
 
+    public get numExits(): number {
+        return this._exits.size;
+    }
+
     public toMemo(): string {
         return `{gn${this.id}}`;
     }
