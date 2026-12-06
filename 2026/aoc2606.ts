@@ -1,6 +1,5 @@
 import { argsToOptions, NotImplemented, Options, run, logger } from "aoc-copilot";
 import { GraphNode, Graph } from "../utils/generic-graph";
-import path = require("node:path");
 
 type AdditionalInfo = {
     [key: string]: string;
@@ -147,7 +146,7 @@ export async function solve(
     }
     const corners = exitCountMap.get(2)!;
     const edges = exitCountMap.get(3)!;
-    const middles = exitCountMap.get(4)!;
+    const _middles = exitCountMap.get(4)!;
 
     const corner1 = [...corners][0]!;
     const exits1 = [...corner1.exits].map(e => e.node);
