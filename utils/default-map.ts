@@ -2,10 +2,10 @@ export class DefaultMap<K, V> extends Map<K, V> {
     constructor(public readonly defaultValue: V, entries?: Iterable<[K, V]>) {
         super(entries);
     }
-    get(key: K) {
+    override get(key: K) {
         return this.has(key) ? super.get(key)! : this.defaultValue;
     }
-    [Symbol.toString]() {
+    override toString() {
         const str: string[] = [];
         for (const [k, v] of this.entries()) {
             str.push(`  ${k} => ${v}`);
@@ -15,7 +15,7 @@ export class DefaultMap<K, V> extends Map<K, V> {
 }
 
 export class NumericDefaultMap<K> extends DefaultMap<K, number> {
-    constructor(public readonly defaultValue: number = 0, entries?: Iterable<[K, number]>) {
+    constructor(public override readonly defaultValue: number = 0, entries?: Iterable<[K, number]>) {
         super(defaultValue, entries);
     }
 

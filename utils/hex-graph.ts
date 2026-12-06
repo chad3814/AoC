@@ -33,7 +33,7 @@ sw +--+ se
   */
 
 export class HexPoint extends Point {
-    public override adjacentPoints(maxX: number, maxY: number, minX = 0, minY = 0, includeDiagonals = false): PointLike[] {
+    public override adjacentPoints(maxX: number, maxY: number, minX = 0, minY = 0, _includeDiagonals = false): PointLike[] {
         const points: PointLike[] = [
             HexPoint.p(this.x - 1, this.y - 1),
             HexPoint.p(this.x, this.y - 2),

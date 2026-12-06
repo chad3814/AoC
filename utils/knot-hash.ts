@@ -5,7 +5,7 @@ export function twist(loop: number[], lengths: number[], p = 0, skip = 0) {
     for (const length of lengths) {
         const sub = loop.concat(loop).slice(p, p + length).reverse();
         for (let i = 0; i < length; i++, p = (p + 1) % size) {
-            loop[p] = sub[i];
+            loop[p] = sub[i]!;
         }
         p = (p + skip) % size;
         skip++;

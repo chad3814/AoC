@@ -56,17 +56,19 @@ export function make2dGraph<T>(
         (row) => Array.from({ length: row.length }, () => null),
     );
     for (let y = 0; y < values.length; y++) {
-        for (let x = 0; x < values[y].length; x++) {
-            let node1: GraphNode<T> = nodes[y][x]!;
+        const row = values[y]!;
+        const nodeRow = nodes[y]!;
+        for (let x = 0; x < row.length; x++) {
+            let node1: GraphNode<T> = nodeRow[x]!;
             if(!node1) {
                 node1 = {
-                    value: getValue(values[y][x], x, y),
+                    value: getValue(row[x]!, x, y),
                     visited: false,
                     nodes: [],
                     x, y,
                 };
             }
-            nodes[y][x] = node1;
+            nodeRow[x] = node1;
             for (const direction of [Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST]) {
                 const offset = DirectionOffset[direction];
                 const x2 = x + offset[0];
@@ -78,21 +80,21 @@ export function make2dGraph<T>(
                     'west';
                 if (
                     y2 < 0 || y2 >= values.length ||
-                    x2 < 0 || x2 >= values[y].length
+                    x2 < 0 || x2 >= row.length
                 ) {
                     continue;
                 }
 
-                let node2: GraphNode<T> = nodes[y2][x2]!;
+                let node2: GraphNode<T> = nodes[y2]![x2]!;
                 if (!node2) {
                     node2 = {
-                        value: getValue(values[y2][x2], x2, y2),
+                        value: getValue(values[y2]![x2]!, x2, y2),
                         visited: false,
                         nodes: [],
                         x: x2, y: y2,
                     }
                 }
-                nodes[y2][x2] = node2;
+                nodes[y2]![x2] = node2;
                 if (joinFunc(
                     node1.value,
                     node2.value,

@@ -10,7 +10,7 @@ export type Tuple<T, N extends number, Acc extends T[] = []> =
 
 export function* combos<T>(arr: T[]): Generator<T[]> {
     for (let i = 0; i < arr.length; i++) {
-        const item = arr[i];
+        const item = arr[i]!;
         yield [item];
         const others = arr.slice();
         others.splice(i, 1);

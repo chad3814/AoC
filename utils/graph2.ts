@@ -3,7 +3,7 @@ import { Direction, Turn } from "./direction";
 import { memoize } from "./memoize";
 import { Path, Point, PointLike } from "./point";
 
-function getTurns(p1: Point, p2: Point, p3: Point): Turn[] {
+function getTurns(p1: PointLike, p2: PointLike, p3: PointLike): Turn[] {
     if (p1.x === p2.x && p2.x === p3.x) {
         if (p1.y === p3.y) {
             return [Turn.UTURN, Turn.STRAIGHT];
@@ -38,11 +38,12 @@ function getTurns(p1: Point, p2: Point, p3: Point): Turn[] {
 type PointImplementer<T extends PointLike> = (x: number, y: number) => T;
 
 export class Graph<P extends PointImplementer<PointLike>> {
-    constructor(input: string[] | string[][], private newPoint: P, private passable = '.', private impassable = '#') {
+    constructor(input: string[] | string[][], private newPoint: P, passable = '.', private impassable = '#') {
         for (let y = 0; y < input.length; y++) {
             const row: string[] = [];
-            for (let x = 0; x < input[y].length; x++) {
-                const cell = input[y][x];
+            const inputRow = input[y]!;
+            for (let x = 0; x < inputRow.length; x++) {
+                const cell = inputRow[x]!;
                 row.push(cell);
                 if (cell !== passable && cell !== impassable) {
                     const points = this.poi.get(cell) ?? [];
@@ -53,7 +54,7 @@ export class Graph<P extends PointImplementer<PointLike>> {
             this.grid.push(row);
         }
         this.height = this.grid.length;
-        this.width = this.grid[0].length;
+        this.width = this.grid[0]!.length;
     }
 
     public get pointsOfInterest() {
@@ -68,7 +69,7 @@ export class Graph<P extends PointImplementer<PointLike>> {
         }
         visited.add(p1);
         for (const p3 of p1.adjacentPoints(this.width, this.height)) {
-            if (this.grid[p3.y][p3.x] !== this.impassable && !visited.has(p3)) {
+            if (this.grid[p3.y]![p3.x] !== this.impassable && !visited.has(p3)) {
                 const subpaths = this.allPaths(p3, p2, visited);
                 for (const subpath of subpaths) {
                     if (subpath[subpath.length - 1] !== p2) {
@@ -97,6 +98,10 @@ export class Graph<P extends PointImplementer<PointLike>> {
             const node = [...unvisited.keys()].sort(
                 (a, b) => distances.get(a) - distances.get(b)
             )[0];
+            if (!node) {
+                // unvisited is empty; distances.get(undefined) used to be infinity here
+                return null;
+            }
             const distance = distances.get(node);
             console.log('shortest unvisited:', node, distance);
 
@@ -117,7 +122,7 @@ export class Graph<P extends PointImplementer<PointLike>> {
                         throw new Error('previous missing');
                     }
                     path.unshift(n);
-                    n = prev[0];
+                    n = prev[0]!;
                 }
                 return path;
             }
@@ -139,8 +144,9 @@ export class Graph<P extends PointImplementer<PointLike>> {
     print(valueMap: (value: string, p: PointLike)=>string = v=>v): void {
         for (let y = 0; y < this.grid.length; y++) {
             const line: string[] = [];
-            for (let x = 0; x < this.grid[y].length; x++) {
-                line.push(valueMap(this.grid[y][x], this.newPoint(x, y)));
+            const gridRow = this.grid[y]!;
+            for (let x = 0; x < gridRow.length; x++) {
+                line.push(valueMap(gridRow[x]!, this.newPoint(x, y)));
             }
             console.log(line.join(''));
         }
@@ -158,19 +164,22 @@ export const turnsFromPath = memoize<void, [Direction, Path], Turn[]>(2)(
         if (path.length < 2) {
             throw new Error('Need two path nodes');
         }
+        // the length check above guarantees both exist
+        const first = path[0]!;
+        const second = path[1]!;
         const turns: Turn[] = [];
         if (startingDirection === Direction.NORTH) {
-            turns.push(...getTurns(Point.p(path[0].x, path[0].y + 1), path[0], path[1]));
+            turns.push(...getTurns(Point.p(first.x, first.y + 1), first, second));
         } else if (startingDirection === Direction.EAST) {
-            turns.push(...getTurns(Point.p(path[0].x - 1, path[0].y), path[0], path[1]));
+            turns.push(...getTurns(Point.p(first.x - 1, first.y), first, second));
         } else if (startingDirection === Direction.SOUTH) {
-            turns.push(...getTurns(Point.p(path[0].x, path[0].y - 1), path[0], path[1]));
+            turns.push(...getTurns(Point.p(first.x, first.y - 1), first, second));
         } else {
-            turns.push(...getTurns(Point.p(path[0].x + 1, path[0].y), path[0], path[1]));
+            turns.push(...getTurns(Point.p(first.x + 1, first.y), first, second));
         }
 
         for (let i = 2; i < path.length; i++) {
-            turns.push(...getTurns(path[i - 2], path[i - 1], path[i]));
+            turns.push(...getTurns(path[i - 2]!, path[i - 1]!, path[i]!));
         }
         return turns;
     }

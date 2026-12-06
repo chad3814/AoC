@@ -30,7 +30,7 @@ export class Maze extends LinkedList<MazeNode> implements Memoable {
     constructor(lines: string[], weighted = true, impassable = '#') {
         super();
         this._height = lines.length;
-        this._width = lines[0].length;
+        this._width = lines[0]!.length;
         this._isWeighted = weighted;
 
         if (weighted)
@@ -64,10 +64,15 @@ export class Maze extends LinkedList<MazeNode> implements Memoable {
         const previous = new Map<MazeNode, MazeNode[]>();
         distances.set(start, 0);
         while (true) {
+            if (unvisited.size === 0) {
+                return {distances, previous};
+            }
             const node = getSmallest(unvisited, distances);
+            if (!node) {
+                throw new Error(`No smallest node, but unvisited isn't empty!`);
+            }
             const distance = distances.get(node);
             if (
-                unvisited.size === 0 ||
                 (end && node === end) ||
                 distance === Number.POSITIVE_INFINITY
             ) {
@@ -95,10 +100,15 @@ export class Maze extends LinkedList<MazeNode> implements Memoable {
         const previous = new Map<MazeNode, MazeNode[]>();
         distances.set(start, 0);
         while (true) {
+            if (unvisited.size === 0) {
+                return {distances, previous};
+            }
             const node = getLargest(unvisited, distances);
+            if (!node) {
+                throw new Error(`No largest node, but unvisited isn't empty!`);
+            }
             const distance = distances.get(node);
             if (
-                unvisited.size === 0 ||
                 (end && node === end) ||
                 distance === Number.NEGATIVE_INFINITY
             ) {
@@ -129,8 +139,9 @@ export class Maze extends LinkedList<MazeNode> implements Memoable {
 
     private parseWeighted(lines: string[], impassable: string) {
         for (let y = 0; y < lines.length; y++) {
-            for (let x = 0; x < lines[y].length; x++) {
-                const value = lines[y][x];
+            const line = lines[y]!;
+            for (let x = 0; x < line.length; x++) {
+                const value = line[x]!;
                 if (value === impassable) continue;
                 for(const facing of [Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST]) {
                     const node: MazeNode = new MazeNode(value, Point.p(x, y), facing);
@@ -150,7 +161,7 @@ export class Maze extends LinkedList<MazeNode> implements Memoable {
             ] as [Direction, Point][]) {
                 if (
                     validMazePoint(lines, point) &&
-                    lines[point.y][point.x] !== impassable
+                    lines[point.y]![point.x] !== impassable
                 ) {
                     const en = this.find(
                         ({value}) => value.point === point && value.facing === exiting
@@ -183,15 +194,16 @@ export class Maze extends LinkedList<MazeNode> implements Memoable {
 
     private parseUnweighted(lines: string[], impassable: string) {
         for (let y = 0; y < lines.length; y++) {
-            for (let x = 0; x < lines[y].length; x++) {
-                const value = lines[y][x];
+            const line = lines[y]!;
+            for (let x = 0; x < line.length; x++) {
+                const value = line[x]!;
                 if (value === impassable) continue;
                 const node: MazeNode = new MazeNode(value, Point.p(x, y));
                 this.append(node);
             }
         }
         for (const {value: node} of this) {
-            const {_facing, point} = node;
+            const {point} = node;
             const {x, y} = point;
             for(const point of [
                 Point.p(x, y - 1),
@@ -201,7 +213,7 @@ export class Maze extends LinkedList<MazeNode> implements Memoable {
             ]) {
                 if (
                     validMazePoint(lines, point) &&
-                    lines[point.y][point.x] !== impassable
+                    lines[point.y]![point.x] !== impassable
                 ) {
                     const en = this.find(
                         ({value}) => value.point === point
@@ -225,7 +237,7 @@ export function validMazePoint(grid: string[], point: Point): boolean {
         point.x < 0 ||
         point.y < 0 ||
         point.y >= grid.length ||
-        point.x >= grid[point.y].length
+        point.x >= grid[point.y]!.length
     ) return false;
     return true;
 }
@@ -238,14 +250,14 @@ export function parseUnweightedMaze(lines: string[], impassable = '#'): Maze {
     return new Maze(lines, false, impassable);
 }
 
-function getSmallest(unvisited: Set<MazeNode>, distances: DefaultMap<MazeNode, number>): MazeNode {
+function getSmallest(unvisited: Set<MazeNode>, distances: DefaultMap<MazeNode, number>): MazeNode | undefined {
     const nodes = [...unvisited.keys()].sort(
         (a, b) => distances.get(a) - distances.get(b)
     );
     return nodes[0];
 }
 
-function getLargest(unvisited: Set<MazeNode>, distances: DefaultMap<MazeNode, number>): MazeNode {
+function getLargest(unvisited: Set<MazeNode>, distances: DefaultMap<MazeNode, number>): MazeNode | undefined {
     const nodes = [...unvisited.keys()].sort(
         (a, b) => distances.get(b) - distances.get(a)
     );

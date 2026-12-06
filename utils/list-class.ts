@@ -86,6 +86,7 @@ export class LinkedList<T> {
 
     insertAfter(target: Node<T>, value: T): Node<T> {
         const node = new Node(value, this);
+        this.insertNodeAfter(target, node);
         return node;
     }
 

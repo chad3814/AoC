@@ -21,8 +21,11 @@ function _gcd(a: number, b: number): number {
 
 export function gcd(numbers: number[]): number {
     let a = numbers[0];
+    if (a === undefined) {
+        throw new Error('gcd of an empty list');
+    }
     for (let i = 1; i < numbers.length; i++) {
-        a = _gcd(a, numbers[i]);
+        a = _gcd(a, numbers[i]!);
     }
     return a;
 }
@@ -33,8 +36,11 @@ function _lcm(a: number, b: number): number {
 
 export function lcm(numbers: number[]): number {
     let a = numbers[0];
+    if (a === undefined) {
+        throw new Error('lcm of an empty list');
+    }
     for (let i = 1; i < numbers.length; i++) {
-        a = _lcm(a, numbers[i]);
+        a = _lcm(a, numbers[i]!);
     }
     return a;
 }

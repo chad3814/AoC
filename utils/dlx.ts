@@ -41,27 +41,29 @@ export class DLX {
         const newNodes: Partial<ListNode>[] = [];
         for (let i = 0; i < nums.length; i++) {
             if (nums[i] === 0) continue;
+            // nums has exactly this.columns.length entries (checked or built above)
+            const column = this.columns[i]!;
             const node: Partial<ListNode> = {
-                header: this.columns[i],
+                header: column,
             };
             newNodes.push(node);
-            if (this.columns[i].rows) {
-                node.down = this.columns[i].rows!;
-                node.up = this.columns[i].rows!.up;
-                this.columns[i].rows!.up.down = node as ListNode;
-                this.columns[i].rows!.up = node as ListNode;
+            if (column.rows) {
+                node.down = column.rows;
+                node.up = column.rows.up;
+                column.rows.up.down = node as ListNode;
+                column.rows.up = node as ListNode;
             } else {
-                this.columns[i].rows = node as ListNode;
+                column.rows = node as ListNode;
                 node.up = node as ListNode;
                 node.down = node as ListNode;
             }
-            this.columns[i].count++;
+            column.count++;
         }
         for (let i = 0; i < newNodes.length; i++) {
             const j = (i + newNodes.length - 1) % newNodes.length;
             const k = (i + 1) % newNodes.length;
-            newNodes[i].left = newNodes[j] as ListNode;
-            newNodes[i].right = newNodes[k] as ListNode;
+            newNodes[i]!.left = newNodes[j] as ListNode;
+            newNodes[i]!.right = newNodes[k] as ListNode;
         }
     }
 

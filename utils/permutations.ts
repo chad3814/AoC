@@ -11,7 +11,7 @@ export function* permutations<T>(items: T[]): Generator<T[]> {
         const otherItems = items.slice();
         otherItems.splice(i, 1);
         for (const permute of permutations(otherItems)) {
-            yield [items[i], ...permute];
+            yield [items[i]!, ...permute];
         }
     }
 }
