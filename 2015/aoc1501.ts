@@ -7,8 +7,8 @@ type AdditionalInfo = {
 export async function solve(
     input: string[],
     part: number,
-    test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _test: boolean,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     let floor = 0;
     let index = Number.MAX_SAFE_INTEGER;

@@ -41,8 +41,8 @@ const findGroups = memoize<void, [Map<string, Set<string>>, string[]], string[]>
 export async function solve(
     input: string[],
     part: number,
-    test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _test: boolean,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     const connections = new Map<string, Set<string>>();
     for (const line of input) {

@@ -42,8 +42,8 @@ function getCount(designs: string[]) {
 export async function solve(
     input: string[],
     part: number,
-    test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _test: boolean,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     const designs = input[0].split(', ');
     const requests = input.slice(2);

@@ -10,8 +10,8 @@ type KeyLock = [KeyLockNum,KeyLockNum,KeyLockNum,KeyLockNum,KeyLockNum];
 export async function solve(
     input: string[],
     part: number,
-    test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _test: boolean,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     const keys: KeyLock[] = [];
     const locks: KeyLock[] = [];

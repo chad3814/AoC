@@ -29,8 +29,8 @@ const getPaths = memoize<void, [MazeNode, MazeNode], Path[]>(2)((start: MazeNode
 export async function solve(
     input: string[],
     part: number,
-    test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _test: boolean,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     const maze = new Maze(input, false);
     for (const node of maze) {

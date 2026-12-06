@@ -98,8 +98,8 @@ const BUTTON_RE = /\[(?<button>[^\]]+)\]/ug;
 export async function solve(
     input: string[],
     part: number,
-    test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _test: boolean,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     const buttons: Button[] = [];
     const matches = input.join(' ').matchAll(BUTTON_RE);

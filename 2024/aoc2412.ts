@@ -117,8 +117,8 @@ function getSides(nodes: GraphNode<string>[]): number {
 export async function solve(
     input: string[],
     part: number,
-    test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _test: boolean,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     const graph = make2dGraph<string>(input,
         (value, x, y) => value + ':' + key(x, y),

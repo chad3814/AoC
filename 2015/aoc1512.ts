@@ -33,8 +33,8 @@ function* numbers(obj: Json, skipRed = false): Generator<number> {
 export async function solve(
     input: string[],
     part: number,
-    test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _test: boolean,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     const json = JSON.parse(input.join(''));
     let total = 0;

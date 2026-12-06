@@ -82,8 +82,8 @@ function part2(input: string[]): number {
 export async function solve(
     input: string[],
     part: number,
-    test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _test: boolean,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     if (part === 1) {
         return part1(input);

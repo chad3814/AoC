@@ -11,8 +11,8 @@ const RE = /(?<city1>.*?) to (?<city2>.*?) = (?<distance>\d+)/u;
 export async function solve(
     input: string[],
     part: number,
-    test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _test: boolean,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     const graph = new Graph<string>();
     for (const line of input) {

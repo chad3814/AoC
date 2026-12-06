@@ -59,8 +59,8 @@ const gateRE = /^(?<a>[a-zA-Z0-9]{3}) (?<type>(AND)|(OR)|(XOR)) (?<b>[a-zA-Z0-9]
 export async function solve(
     input: string[],
     part: number,
-    test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _test: boolean,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number | bigint> {
     const wires = new Map<string, Wire>();
     const gates: Gate[] = [];

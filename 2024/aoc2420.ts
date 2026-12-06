@@ -127,7 +127,7 @@ export async function solve(
     input: string[],
     part: number,
     test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     const maze = parseUnweightedMaze(input);
 

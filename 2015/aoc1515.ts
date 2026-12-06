@@ -17,8 +17,8 @@ const RE = /(?<name>\w+): capacity (?<capacity>-?\d+), durability (?<durability>
 export async function solve(
     input: string[],
     part: number,
-    test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _test: boolean,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     const ingrendients: Ingredient[] = [];
     for (const line of input) {

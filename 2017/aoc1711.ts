@@ -58,8 +58,8 @@ function dijkstra(p1: PointLike, p2: PointLike, allPoints: Iterable<PointLike>):
 export async function solve(
     input: string[],
     part: number,
-    test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _test: boolean,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     const steps = input[0].split(',');
     let x = 0;

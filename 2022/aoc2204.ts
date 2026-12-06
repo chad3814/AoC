@@ -36,8 +36,8 @@ function anyOverlap(a: Cleaner, b: Cleaner): boolean {
 export async function solve(
     input: string[],
     part: number,
-    test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _test: boolean,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     const pairs: Pair[] = [];
     for (const line of input) {

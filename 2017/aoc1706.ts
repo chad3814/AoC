@@ -16,8 +16,8 @@ function key(blocks: number[]): string {
 export async function solve(
     input: string[],
     part: number,
-    test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _test: boolean,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     const blocks = input[0].split(/\s+/).map(Number);
     if (part === 1) {

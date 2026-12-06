@@ -30,8 +30,8 @@ function union<T>(a: Iterable<T>, b: Iterable<T>): Set<T> {
 export async function solve(
     input: string[],
     part: number,
-    test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _test: boolean,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     const rucksacks: Rucksack[] = []
     for (const line of input) {

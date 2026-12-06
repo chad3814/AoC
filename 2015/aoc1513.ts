@@ -27,8 +27,8 @@ function happyScore(people: Person[]): number {
 export async function solve(
     input: string[],
     part: number,
-    test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _test: boolean,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     const personMap = new Map<string, Person>();
     for (const line of input) {

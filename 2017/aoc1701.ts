@@ -7,8 +7,8 @@ type AdditionalInfo = {
 export async function solve(
     input: string[],
     part: number,
-    test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _test: boolean,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     const line = input[0].split('').map(Number);
     let sum = 0;

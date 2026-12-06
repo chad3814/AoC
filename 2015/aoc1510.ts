@@ -26,8 +26,8 @@ const CONWAY = 1.303577269034;
 export async function solve(
     input: string[],
     part: number,
-    test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _test: boolean,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     if (part === 1) {
         let digits = input[0];

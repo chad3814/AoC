@@ -65,7 +65,7 @@ export async function solve(
     input: string[],
     part: number,
     test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     const monkeys: Monkey[] = [];
     const numMonkeys = test ? 4 : 8;

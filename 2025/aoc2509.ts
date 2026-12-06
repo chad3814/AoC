@@ -73,8 +73,8 @@ function allowedAtY(y: number, horizontals: SegmentMap, verticals: SegmentMap): 
 export async function solve(
     input: string[],
     part: number,
-    test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _test: boolean,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     const points: Point[] = [];
     for (const line of input) {

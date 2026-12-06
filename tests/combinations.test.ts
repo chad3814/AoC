@@ -59,7 +59,7 @@ describe("combos", () => {
 
     it("does not modify the input array", () => {
         const input = [1, 2, 3];
-        [...combos(input)];
+        void [...combos(input)];
         assert.deepEqual(input, [1, 2, 3]);
     });
 });

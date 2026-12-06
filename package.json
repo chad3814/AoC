@@ -4,6 +4,8 @@
   "main": "dist/index.js",
   "scripts": {
     "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint",
     "test": "tsx --test tests/*.test.ts"
   },
   "author": "Chad Walker <chad@cwalker.dev>",
@@ -11,9 +13,10 @@
   "description": "",
   "devDependencies": {
     "@types/node": "^22.20.7",
+    "oxlint": "^1.96.0",
     "ts-node": "^10.9.2",
     "tsx": "^4.21.0",
-    "typescript": "^5.9.3"
+    "typescript": "^7.0.2"
   },
   "dependencies": {
     "aoc-copilot": "^1.7.16",

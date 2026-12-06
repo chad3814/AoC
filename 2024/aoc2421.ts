@@ -118,8 +118,8 @@ const otherRobots = memoize<void, [string, number], number>(2)((directions: stri
 export async function solve(
     input: string[],
     part: number,
-    test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _test: boolean,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     const codes = input.filter(s => s !== '');
 

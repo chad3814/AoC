@@ -40,7 +40,7 @@ export async function solve(
     input: string[],
     part: number,
     test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     const tailPositions = new Set<string>();
     const head = [0, 0];

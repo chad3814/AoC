@@ -8,8 +8,8 @@ type AdditionalInfo = {
 export async function solve(
     input: string[],
     part: number,
-    test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _test: boolean,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     let total = 0;
     const listA: number[] = [];

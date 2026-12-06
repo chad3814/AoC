@@ -19,8 +19,8 @@ const COLOR_REV = 'roygbv'.split('');
 export async function solve(
     input: string[],
     part: number,
-    test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _test: boolean,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     const robotPath = input.join('').split('').filter(c => Object.hasOwn(COLOR_MAP, c));
     let distance = 0;

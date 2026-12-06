@@ -9,8 +9,8 @@ const RE = /(mul\(\s*(?<first>\d\d?\d?)\s*,\s*(?<second>\d\d?\d?)\s*\))|(?<do>do
 export async function solve(
     input: string[],
     part: number,
-    test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _test: boolean,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     let total = 0;
     if (part === 1) {

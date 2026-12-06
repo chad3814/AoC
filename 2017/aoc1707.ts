@@ -79,8 +79,8 @@ const RE = /(?<name>[a-z]+) \((?<weight>\d+)\)( -> (?<subprograms>([a-z]+, )*([a
 export async function solve(
     input: string[],
     part: number,
-    test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _test: boolean,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     const programs: Program[] = [];
     for (const line of input) {

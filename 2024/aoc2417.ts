@@ -84,7 +84,7 @@ export async function solve(
     input: string[],
     part: number,
     test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number | bigint> {
     register.IP = 0;
     register.output.length = 0;

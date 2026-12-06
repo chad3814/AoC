@@ -10,8 +10,8 @@ const RE = /(?<reg>\w+) (?<op>(inc)|(dec)) (?<val>-?\d+) if (?<arg>\w+) (?<cond>
 export async function solve(
     input: string[],
     part: number,
-    test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _test: boolean,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     const registers = new DefaultMap<string, number>(0);
     let max = Number.MIN_SAFE_INTEGER;

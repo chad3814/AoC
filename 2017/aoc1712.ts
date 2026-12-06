@@ -18,8 +18,8 @@ const RE = /(?<name>\d+) <-> (?<connections>.*)/u;
 export async function solve(
     input: string[],
     part: number,
-    test: boolean,
-    additionalInfo?: AdditionalInfo,
+    _test: boolean,
+    _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     const allPrograms = new Map<string, Program>();
     for (const line of input) {
