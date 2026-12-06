@@ -1,4 +1,4 @@
-import { NotImplemented, run } from "aoc-copilot";
+import { run } from "aoc-copilot";
 import { filterGraph, Graph, GraphNode, graphReset, make2dGraph } from "../utils/graph";
 import { dForward, dIndex, Direction, dLeft, turnLeft, turnRight } from "../utils/direction";
 

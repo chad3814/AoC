@@ -1,7 +1,4 @@
-import { logger, NotImplemented, run } from "aoc-copilot";
-import { count } from "console";
-import { memoize } from "../utils/memoize";
-import { connected } from "process";
+import { run } from "aoc-copilot";
 
 type AdditionalInfo = {
     [key: string]: string;

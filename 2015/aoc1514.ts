@@ -1,4 +1,4 @@
-import { AdditionalInfo, NotImplemented, Options, run } from "aoc-copilot";
+import { AdditionalInfo, Options, run } from "aoc-copilot";
 
 // Vixen can fly 8 km/s for 8 seconds, but then must rest for 53 seconds
 const RE = /(?<name>\w+) can fly (?<rate>\d+) km\/s for (?<fly>\d+) .*? rest for (?<rest>\d+)/u;

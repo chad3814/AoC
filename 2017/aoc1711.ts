@@ -1,5 +1,4 @@
-import { logger, NotImplemented, run } from "aoc-copilot";
-import { emptyHexGraph, HexPoint } from "../utils/hex-graph";
+import { logger, run } from "aoc-copilot";
 import { Path, PointLike } from "../utils/point";
 import { DefaultMap } from "../utils/default-map";
 

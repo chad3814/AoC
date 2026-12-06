@@ -1,4 +1,4 @@
-import { NotImplemented, run } from "aoc-copilot";
+import { run } from "aoc-copilot";
 import { memoize } from "../utils/memoize";
 
 type AdditionalInfo = {

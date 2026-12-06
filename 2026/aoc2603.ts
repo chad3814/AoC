@@ -1,6 +1,5 @@
 import { run } from "aoc-copilot";
 import "dot-env";
-import { DefaultMap, NumericDefaultMap } from "../utils/default-map";
 
 type AdditionalInfo = {
     [key: string]: string;

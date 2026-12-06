@@ -1,5 +1,5 @@
-import { NotImplemented, run } from "aoc-copilot";
-import { dijkstra, MazeNode, parseUnweightedMaze, validMazePoint } from "../utils/maze";
+import { run } from "aoc-copilot";
+import { dijkstra, MazeNode, parseUnweightedMaze } from "../utils/maze";
 import { Point } from "../utils/point";
 import { LinkedList, Node } from "../utils/list-class";
 import { DefaultMap } from "../utils/default-map";

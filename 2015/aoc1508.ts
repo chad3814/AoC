@@ -1,4 +1,4 @@
-import { NotImplemented, Options, run } from "aoc-copilot";
+import { Options, run } from "aoc-copilot";
 import { Egdb } from "aoc-copilot/dist/examples";
 
 type AdditionalInfo = {

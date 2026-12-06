@@ -1,5 +1,5 @@
-import { NotImplemented, run, logger } from "aoc-copilot";
-import { Direction, DirectionOffset, dLeft, turnLeft } from "../utils/direction";
+import { run, logger } from "aoc-copilot";
+import { Direction, DirectionOffset, turnLeft } from "../utils/direction";
 import { Point } from "../utils/point";
 
 type AdditionalInfo = {

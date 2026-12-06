@@ -1,6 +1,5 @@
-import { argsToOptions, NotImplemented, Options, run } from "aoc-copilot";
+import { argsToOptions, Options, run } from "aoc-copilot";
 import { Graph, GraphNode } from "../utils/generic-graph";
-import { inspect } from "util";
 
 type AdditionalInfo = {
     [key: string]: string;

@@ -1,4 +1,4 @@
-import { logger, NotImplemented, Options, run } from "aoc-copilot";
+import { logger, Options, run } from "aoc-copilot";
 import { Point } from "../utils/point";
 import { NumericDefaultMap } from "../utils/default-map";
 

@@ -1,4 +1,4 @@
-import { argsToOptions, NotImplemented, Options, run, logger } from "aoc-copilot";
+import { argsToOptions, Options, run, logger } from "aoc-copilot";
 import { GraphNode, Graph } from "../utils/generic-graph";
 
 type AdditionalInfo = {

@@ -1,5 +1,4 @@
-import { logger, NotImplemented, run } from "aoc-copilot";
-import { match } from "assert";
+import { logger, run } from "aoc-copilot";
 
 type AdditionalInfo = {
     [key: string]: string;

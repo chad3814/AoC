@@ -1,6 +1,6 @@
-import { NotImplemented, run } from "aoc-copilot";
+import { run } from "aoc-copilot";
 import { Point } from "../utils/point";
-import { dijkstra, Maze, MazeNode, parseUnweightedMaze } from "../utils/maze";
+import { dijkstra, Maze, parseUnweightedMaze } from "../utils/maze";
 
 type AdditionalInfo = {
     [key: string]: string;

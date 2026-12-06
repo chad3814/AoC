@@ -1,5 +1,4 @@
 import { run, logger } from "aoc-copilot";
-import { log } from "console";
 import "dot-env";
 
 type AdditionalInfo = {

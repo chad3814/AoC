@@ -1,4 +1,4 @@
-import { NotImplemented, run, logger } from "aoc-copilot";
+import { run, logger } from "aoc-copilot";
 import { dumpGrid, rotateGrid } from "../utils/grid";
 
 type AdditionalInfo = {

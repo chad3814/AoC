@@ -1,4 +1,4 @@
-import { logger, NotImplemented, run } from "aoc-copilot";
+import { run } from "aoc-copilot";
 import { DefaultMap } from "../utils/default-map";
 
 type AdditionalInfo = {

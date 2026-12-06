@@ -1,5 +1,4 @@
-import { NotImplemented, run } from "aoc-copilot";
-import { take } from "../utils/take";
+import { run } from "aoc-copilot";
 
 type AdditionalInfo = {
     [key: string]: string;

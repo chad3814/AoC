@@ -1,8 +1,5 @@
-import { NotImplemented, run } from "aoc-copilot";
-import { match } from "assert";
+import { run } from "aoc-copilot";
 import { memoize } from "../utils/memoize";
-import { combos } from "../utils/combinations";
-import { take } from "../utils/take";
 
 type AdditionalInfo = {
     [key: string]: string;

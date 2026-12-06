@@ -1,4 +1,4 @@
-import { NotImplemented, run, logger } from "aoc-copilot";
+import { run, logger } from "aoc-copilot";
 
 type AdditionalInfo = {
     [key: string]: string;
