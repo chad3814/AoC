@@ -10,13 +10,13 @@
   "license": "MIT",
   "description": "",
   "devDependencies": {
-    "@types/node": "^22.7.6",
+    "@types/node": "^22.20.7",
     "ts-node": "^10.9.2",
     "tsx": "^4.21.0",
-    "typescript": "^5.6.3"
+    "typescript": "^5.9.3"
   },
   "dependencies": {
-    "aoc-copilot": "^1.7.15",
+    "aoc-copilot": "^1.7.16",
     "dot-env": "^0.0.1"
   }
 }
