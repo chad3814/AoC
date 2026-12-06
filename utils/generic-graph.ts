@@ -1,7 +1,7 @@
-import { logger } from "aoc-copilot";
 import { DefaultMap } from "./default-map";
 import { LinkedList } from "./list-class";
-import { Memoable, memoize, MemoMap, MemoSet } from "./memoize";
+import { memoize } from "./memoize";
+import type { Memoable } from "./memoize";
 
 type ExitCost<T> = {
     node: GraphNode<T>;
@@ -42,6 +42,10 @@ export class GraphNode<T> implements Memoable {
     private static count = 0;
 };
 
+type DijkstraReturn<T> = {
+    distances: DefaultMap<GraphNode<T>, number>;
+    previous: Map<GraphNode<T>, GraphNode<T>[]>;
+};
 export class Graph<T> extends LinkedList<GraphNode<T>> implements Memoable {
     constructor(nodes?: Iterable<GraphNode<T>>) {
         super();
@@ -58,17 +62,22 @@ export class Graph<T> extends LinkedList<GraphNode<T>> implements Memoable {
         )?.value ?? null;
     }
 
-    @memoize(2)
-    dijkstra(start: GraphNode<T>, end?: GraphNode<T>) {
+    @memoize<Graph<T>, [start: GraphNode<T>, end?: GraphNode<T>], DijkstraReturn<T>>(2)
+    dijkstra(start: GraphNode<T>, end?: GraphNode<T>): DijkstraReturn<T> {
         const distances = new DefaultMap<GraphNode<T>, number>(Number.POSITIVE_INFINITY);
         const unvisited = new Set<GraphNode<T>>(this.values());
         const previous = new Map<GraphNode<T>, GraphNode<T>[]>();
         distances.set(start, 0);
         while (true) {
+            if (unvisited.size === 0) {
+                return {distances, previous};
+            }
             const node = getSmallest(unvisited, distances);
+            if (!node) {
+                throw new Error(`No smallest node, but unvisited isn't empty!`);
+            }
             const distance = distances.get(node);
             if (
-                unvisited.size === 0 ||
                 (end && node === end) ||
                 distance === Number.POSITIVE_INFINITY
             ) {
@@ -153,15 +162,15 @@ export class Graph<T> extends LinkedList<GraphNode<T>> implements Memoable {
         for (let i = 0; i <= allRequired; i++) {
             toVisit.push([]);
         }
-        toVisit[0].push([start, new Set([start])]);
+        toVisit[0]!.push([start, new Set([start])]);
         let iterations = 0;
         while (toVisit.some(tv => tv.length > 0)) {
             let n: GraphNode<T>|null = null;
             let v: Set<GraphNode<T>>|null = null;
             let m: number|null = null;
             for (let j = allRequired; j >= 0; j--) {
-                if (toVisit[j].length > 0) {
-                    const tv = toVisit[j].pop()!
+                if (toVisit[j]!.length > 0) {
+                    const tv = toVisit[j]!.pop()!
                     n = tv[0];
                     v = tv[1];
                     m = j;
@@ -197,7 +206,7 @@ export class Graph<T> extends LinkedList<GraphNode<T>> implements Memoable {
                         newMask |= (1 << reqIndex);
                     }
 
-                    toVisit[newMask].push([exit, newVisited]);
+                    toVisit[newMask]!.push([exit, newVisited]);
                 }
             }
         }
@@ -274,16 +283,19 @@ export class Graph<T> extends LinkedList<GraphNode<T>> implements Memoable {
     }
 }
 
-function getSmallest<T>(unvisited: Set<GraphNode<T>>, distances: DefaultMap<GraphNode<T>, number>): GraphNode<T> {
+function getSmallest<T>(unvisited: Set<GraphNode<T>>, distances: DefaultMap<GraphNode<T>, number>): GraphNode<T> | undefined {
     const nodes = [...unvisited.keys()].sort(
         (a, b) => distances.get(a) - distances.get(b)
     );
     return nodes[0];
 }
 
-function getLargest<T>(unvisited: Set<GraphNode<T>>, distances: DefaultMap<GraphNode<T>, number>): GraphNode<T> {
+/*
+ * Unused
+function getLargest<T>(unvisited: Set<GraphNode<T>>, distances: DefaultMap<GraphNode<T>, number>): GraphNode<T> | undefined{
     const nodes = [...unvisited.keys()].sort(
         (a, b) => distances.get(b) - distances.get(a)
     );
     return nodes[0];
 }
+*/
