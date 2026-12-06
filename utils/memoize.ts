@@ -3,18 +3,22 @@ type Params =readonly unknown[];
 export interface Memoable {
     toMemo(): string;
 }
-const isMemoable = (value: Memoable): value is Memoable => typeof value.toMemo === 'function';
+type Keyable = object | string | number | boolean | bigint | symbol | null | undefined;
 
-function key(x: any): string {
+const isMemoable = (value: object): value is Memoable =>
+    'toMemo' in value && typeof value.toMemo === 'function';
+
+type Entries = { entries(): Iterable<readonly [Keyable, Keyable]> };
+const hasEntries = (value: object): value is Entries =>
+    'entries' in value && typeof value.entries === 'function';
+
+function key<T>(x: T): string {
     const s = String(x);
-    if (typeof x !== 'object') return s;
+    if (typeof x !== 'object' || x === null) return s;
     if (Array.isArray(x)) return '[' + x.map(key).join(',') + ']';
     if (isMemoable(x)) return x.toMemo();
     if (!s.startsWith('[object ')) return s;
-    let entries = Object.entries(x);
-    if (x.entries) {
-        entries = x.entries();
-    }
+    const entries = hasEntries(x) ? x.entries() : Object.entries(x);
     return '{' + [...entries].map(key).join(';') + '}';
 }
 
