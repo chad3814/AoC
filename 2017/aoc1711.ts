@@ -1,6 +1,4 @@
 import { logger, run } from "aoc-copilot";
-import { Path, PointLike } from "../utils/point";
-import { DefaultMap } from "../utils/default-map";
 
 type AdditionalInfo = {
     [key: string]: string;

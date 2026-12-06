@@ -13,13 +13,11 @@ function wallCheat(
     maxWalls: number,
     input: string[],
     distances: DefaultMap<MazeNode, number>,
-    max: number,
     wallPoint: Point,
     prevPoint: Point,
     pathStart: Node<MazeNode>,
     minCheatSize: number,
     path: Set<Point>,
-    log = false,
 ): DefaultMap<MazeNode, number> {
     const pathDistance = distances.get(pathStart.value);
     const mazeHeight = input.length;
@@ -37,13 +35,11 @@ function wallCheat(
                     maxWalls,
                     input,
                     distances,
-                    max,
                     wallAdjacent,
                     wallPoint,
                     pathStart,
                     minCheatSize,
                     path,
-                    log,
                 )
                 ) {
                     if (dist < endNodes.get(endNode)) {
@@ -98,21 +94,17 @@ function findCheat(
         if (input[adjacent.y][adjacent.x] !== '#') {
             continue;
         }
-        let log = false;
         const cheatPath = new Set<Point>();
         cheatPath.add(adjacent);
         cheatPath.add(path.value.point);
-        if (adjacent === Point.p(1, 4)) log = true;
         const endNodes = wallCheat(maxCheats,
             input,
             distances,
-            max,
             adjacent,
             node.point,
             path,
             minCheatSize,
             cheatPath,
-            log
         );
         for (const [endNode, dist] of endNodes.entries()) {
             const key = `${adjacent}-${endNode.point}`;
@@ -203,9 +195,9 @@ export async function solve(
 
     const map = new DefaultMap<number, number>(0);
     const keys = [...cheats.entries()].filter(
-        ([_, v]) => v === Number.POSITIVE_INFINITY
+        ([_k, v]) => v === Number.POSITIVE_INFINITY
     ).map(
-        ([k, _]) => k
+        ([k, _v]) => k
     );
     for (const key of keys)
         cheats.delete(key);
