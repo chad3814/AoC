@@ -191,7 +191,7 @@ export class Maze extends LinkedList<MazeNode> implements Memoable {
             }
         }
         for (const {value: node} of this) {
-            const {facing, point} = node;
+            const {_facing, point} = node;
             const {x, y} = point;
             for(const point of [
                 Point.p(x, y - 1),
