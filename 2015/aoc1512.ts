@@ -21,7 +21,7 @@ function* numbers(obj: Json, skipRed = false): Generator<number> {
     }
     if (typeof obj === 'string') return;
     if (skipRed) {
-        if ([...Object.values(obj)].some(
+        if (Object.values(obj).some(
             o => o === 'red'
         )) return;
     }
