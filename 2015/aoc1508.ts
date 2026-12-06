@@ -85,7 +85,7 @@ const egdb: Egdb = {
         "indexesOrLiterals": [16, 36],
         "transforms": [{
             "functions": [
-                { "match": [".* = (\d+)"] },
+                { "match": [".* = (\\d+)"] },
                 { "at": [1] }
             ],
             "appliesTo": [0, 1],

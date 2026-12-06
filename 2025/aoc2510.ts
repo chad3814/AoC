@@ -4,7 +4,7 @@ type AdditionalInfo = {
     [key: string]: string;
 };
 
-const RE = /\[(?<lights>[\.#]+)\] (?<buttons>(\(\d+(,\d+)*\) )+) ?\{(?<joltages>\d+(,\d+)*)\}/u;
+const RE = /\[(?<lights>[.#]+)\] (?<buttons>(\(\d+(,\d+)*\) )+) ?\{(?<joltages>\d+(,\d+)*)\}/u;
 
 class Machine {
     constructor(public readonly desired: number, public readonly buttons: number[], public readonly joltages: number[], public readonly numericButtons: number[][]) {
