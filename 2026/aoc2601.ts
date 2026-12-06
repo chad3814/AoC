@@ -26,8 +26,8 @@ export async function solve(
     });
 
     if (part === 1)
-        return sorted[0] * sorted[1] * sorted[2];
-    return sorted.at(-1) * sorted.at(-2) * sorted.at(-3);
+        return sorted[0]! * sorted[1]! * sorted[2]!;
+    return sorted.at(-1)! * sorted.at(-2)! * sorted.at(-3)!;
 }
 
 run(__filename, solve);

@@ -1,4 +1,4 @@
-import { run } from "aoc-copilot";
+import { Options, run } from "aoc-copilot";
 import "dot-env";
 
 type AdditionalInfo = {
@@ -25,7 +25,7 @@ export async function solve(
             const slot: Array<string|null> = Array.from({ length: L }, () => null);
             let good = true;
             for (let i = 0; i < barcode.length; i++) {
-                const c = barcode[i];
+                const c = barcode[i]!;
                 if (c === '?') continue;
                 const r = i % L;
                 if (slot[r] === null) {
@@ -45,7 +45,7 @@ export async function solve(
     return total;
 }
 
-const options: AocCopilotOptions = {}
+const options: Options = {}
 
 const args: string[] = process.argv.splice(2);
 for (const arg of args) {

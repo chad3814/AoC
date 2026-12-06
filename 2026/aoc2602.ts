@@ -1,4 +1,4 @@
-import { run } from "aoc-copilot";
+import { Options, run } from "aoc-copilot";
 import "dot-env";
 import { NumericDefaultMap } from "../utils/default-map";
 
@@ -14,7 +14,8 @@ const COLOR_MAP = {
     b: 4,
     v: 5,
 };
-const COLOR_REV = 'roygbv'.split('');
+const COLOR_REV = ['r', 'o', 'y', 'g', 'b', 'v'] as const;
+type Color = keyof typeof COLOR_MAP;
 
 export async function solve(
     input: string[],
@@ -22,7 +23,7 @@ export async function solve(
     _test: boolean,
     _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
-    const robotPath = input.join('').split('').filter(c => Object.hasOwn(COLOR_MAP, c));
+    const robotPath = input.join('').split('').filter((c): c is Color => Object.hasOwn(COLOR_MAP, c));
     let distance = 0;
     if (part === 1) {
         for (const x of robotPath) {
@@ -40,11 +41,12 @@ export async function solve(
         }
         for (const _ of robotPath) {
             const pos = distance % 6;
-            const color = COLOR_REV[pos];
+            const color = COLOR_REV[pos]!;
             for (let i = 6; i > 0; i--) {
                 const cv = (COLOR_MAP[color] + i) % 6;
-                if (counts.get(COLOR_REV[cv]) > 0) {
-                    counts.decrement(COLOR_REV[cv]);
+                const cvColor = COLOR_REV[cv]!;
+                if (counts.get(cvColor) > 0) {
+                    counts.decrement(cvColor);
                     distance += i;
                     break;
                 }
@@ -54,7 +56,7 @@ export async function solve(
     return distance;
 }
 
-const options: AocCopilotOptions = {}
+const options: Options = {}
 
 const args: string[] = process.argv.splice(2);
 for (const arg of args) {

@@ -85,7 +85,7 @@ function parseButton(inStr: string): Button {
         }
         return new NumberButton(x);
     }
-    const from = parseInt(inStr[0], 10);
+    const from = parseInt(inStr[0]!, 10);
     const to = parseInt(inStr.substring(inStr.length - 1), 10);
     if (!isDigit(from) || !isDigit(to)) {
         throw new Error(`Bad Transition Button ${inStr}`);
@@ -110,7 +110,7 @@ export async function solve(
         if (!b.groups) {
             throw new Error('Bad RE');
         }
-        buttons.push(parseButton(b.groups.button));
+        buttons.push(parseButton(b.groups['button']!));
     }
 
     let numPresses = 0;

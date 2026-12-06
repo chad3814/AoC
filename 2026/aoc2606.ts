@@ -1,4 +1,5 @@
 import { argsToOptions, Options, run, logger } from "aoc-copilot";
+import { DefaultMap } from "../utils/default-map";
 import { GraphNode, Graph } from "../utils/generic-graph";
 
 type AdditionalInfo = {
@@ -24,14 +25,14 @@ function cornerToCorner(corners: Set<Node>, edges: Set<Node>, corner: Node, edge
     return path;
 }
 
-function getCoords(distanceMap: Map<Node, number>, xEdge: Node[], yEdge: Node[]): [number, number] {
-    let d = distanceMap.get(xEdge[0]);
+function getCoords(distanceMap: DefaultMap<Node, number>, xEdge: Node[], yEdge: Node[]): [number, number] {
+    let d = distanceMap.get(xEdge[0]!);
     let x = 0;
     let y = 0;
     let p = d;
     // logger.log(`getCoords: x distance to corner: ${d}`)
     for (x = 1; x < xEdge.length; x++) {
-        d = distanceMap.get(xEdge[x]);
+        d = distanceMap.get(xEdge[x]!);
         // logger.log(`x d: ${d}`);
         if (d > p) {
             // logger.log(`${x} is bigger ${d} > ${p}`);
@@ -41,11 +42,11 @@ function getCoords(distanceMap: Map<Node, number>, xEdge: Node[], yEdge: Node[])
     }
     x--;
 
-    d = distanceMap.get(yEdge[0]);
+    d = distanceMap.get(yEdge[0]!);
     p = d;
     // logger.log(`getCoords: y distance to corner: ${d}`);
     for (y = 1; y < yEdge.length; y++) {
-        d = distanceMap.get(yEdge[y]);
+        d = distanceMap.get(yEdge[y]!);
         // logger.log(`y d: ${d}`);
         if (d > p) {
             // logger.log(`${y} is bigger ${d} > ${p}`);
@@ -59,13 +60,13 @@ function getCoords(distanceMap: Map<Node, number>, xEdge: Node[], yEdge: Node[])
     return [x, y];
 }
 
-function rotateCoords(coords: [number, number], width): [number, number] {
+function rotateCoords(coords: [number, number], width: number): [number, number] {
     const y = coords[0];
     const x = width - coords[1] - 1;
     return [x, y];
 }
 
-function flipCoords(coords: [number, number], width): [number, number] {
+function flipCoords(coords: [number, number], width: number): [number, number] {
     const x = width - coords[0] - 1;
     const y = coords[1];
     return [x, y];
@@ -115,8 +116,8 @@ export async function solve(
     NODE_MAP.clear();
     for (const line of input) {
         const [i, list] = line.split('-');
-        const id = parseInt(i, 10);
-        const exitIds = list.split(',').map(Number);
+        const id = parseInt(i!, 10);
+        const exitIds = list!.split(',').map(Number);
         const node = NODE_MAP.get(id) ?? new GraphNode(id);
         NODE_MAP.set(id, node);
         const exits = exitIds.map(i => NODE_MAP.get(i) ?? new GraphNode(i));
@@ -126,7 +127,8 @@ export async function solve(
             NODE_MAP.set(exit.value, exit);
         }
     }
-    let alignmentCoords = [
+    type Coord = [number, number];
+    let alignmentCoords: [Coord, Coord, Coord] = [
         [47, 30], [29, 59], [56, 35],
     ];
     let targetId = 2026;
@@ -146,7 +148,7 @@ export async function solve(
     }
     const corners = exitCountMap.get(2)!;
     const edges = exitCountMap.get(3)!;
-    const _middles = exitCountMap.get(4)!;
+    // const middles = exitCountMap.get(4)!;
 
     const corner1 = [...corners][0]!;
     const exits1 = [...corner1.exits].map(e => e.node);
@@ -183,20 +185,20 @@ export async function solve(
     const path: Node[] = [];
     while (node !== middle1) {
         path.push(node);
-        node = pathInfo1.previous.get(node)[0]!;
+        node = pathInfo1.previous.get(node)![0]!;
     }
     path.push(node);
-    node = path[(path.length - 1)/2];
+    node = path[(path.length - 1)/2]!;
     // logger.log(`len: ${path.length};`, path.map(p => p.value).join('<-'));
     // logger.log('center is', node.value);
     path.length = 0;
     node = middle4;
     while (node !== middle2) {
         path.push(node);
-        node = pathInfo2.previous.get(node)[0]!;
+        node = pathInfo2.previous.get(node)![0]!;
     }
     path.push(node);
-    node = path[(path.length - 1)/2];
+    node = path[(path.length - 1)/2]!;
     // logger.log(`len: ${path.length};`, path.map(p => p.value).join('<-'));
     // logger.log('center is', node.value);
 
