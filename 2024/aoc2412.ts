@@ -73,7 +73,7 @@ function getSides(nodes: GraphNode<string>[]): number {
     }
 
     let node: GraphNode<string>|null = null;
-    while(node = pickNode()) {
+    while((node = pickNode()) != null) {
         const startX = node.x;
         const startY = node.y;
         let x = node.x;

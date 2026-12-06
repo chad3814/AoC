@@ -171,15 +171,18 @@ const NUMS = /^[0-9]+$/u;
 function part1(input: string[]): number {
     const wires = new Map<string, Wire>();
     for (const line of input) {
-        let match = line.match(OUTPUT_RE);
+        const match = line.match(OUTPUT_RE);
         if (!match) {
             throw new Error('Output match failed ' + line);
         }
         const wire = wires.get(match.groups!.output) ?? new Wire(match.groups!.output);
         wires.set(match.groups!.output, wire);
 
-        if (match = line.match(WIRE_RE)) {
-            const inputStr = match.groups!.input;
+        const wireMatch = line.match(WIRE_RE);
+        const notMatch = line.match(NOT_RE);
+        const binaryMatch = line.match(BINARY_RE);
+        if (wireMatch) {
+            const inputStr = wireMatch.groups!.input;
             let input;
             if (inputStr.match(NUMS)) {
                 // console.log('wire match', inputStr, 'signal');
@@ -190,8 +193,8 @@ function part1(input: string[]): number {
                 wires.set(inputStr, input);
             }
             wire.source = input;
-        } else if (match = line.match(NOT_RE)) {
-            const inputStr = match.groups!.input;
+        } else if (notMatch) {
+            const inputStr = notMatch.groups!.input;
             let input;
             if (inputStr.match(NUMS)) {
                 input = new Signal(parseInt(inputStr, 10));
@@ -201,10 +204,10 @@ function part1(input: string[]): number {
             }
             const not = new Not(input);
             wire.source = not;
-        } else if (match = line.match(BINARY_RE)) {
+        } else if (binaryMatch) {
             let input1, input2;
-            const input1Str = match.groups!.input1;
-            const input2Str = match.groups!.input2;
+            const input1Str = binaryMatch.groups!.input1;
+            const input2Str = binaryMatch.groups!.input2;
 
             if (input1Str.match(NUMS)) {
                 input1 = new Signal(parseInt(input1Str, 10));
@@ -221,7 +224,7 @@ function part1(input: string[]): number {
             }
 
             let comp;
-            switch (match.groups!.operator) {
+            switch (binaryMatch.groups!.operator) {
                 case 'AND':
                     comp = new And(input1, input2);
                     break;
@@ -235,7 +238,7 @@ function part1(input: string[]): number {
                     comp = new RShift(input1, input2.value);
                     break;
                 default:
-                    throw new Error('Unknown operator: ' + match.groups!.operator + ' in line ' + line);
+                    throw new Error('Unknown operator: ' + binaryMatch.groups!.operator + ' in line ' + line);
             }
             wire.source = comp;
         } else {
@@ -250,15 +253,18 @@ function part1(input: string[]): number {
 function part2(input: string[]): number {
     const wires = new Map<string, Wire>();
     for (const line of input) {
-        let match = line.match(OUTPUT_RE);
+        const match = line.match(OUTPUT_RE);
         if (!match) {
             throw new Error('Output match failed ' + line);
         }
         const wire = wires.get(match.groups!.output) ?? new Wire(match.groups!.output);
         wires.set(match.groups!.output, wire);
 
-        if (match = line.match(WIRE_RE)) {
-            const inputStr = match.groups!.input;
+        const wireMatch = line.match(WIRE_RE);
+        const notMatch = line.match(NOT_RE);
+        const binaryMatch = line.match(BINARY_RE);
+        if (wireMatch) {
+            const inputStr = wireMatch.groups!.input;
             let input;
             if (inputStr.match(NUMS)) {
                 // console.log('wire match', inputStr, 'signal');
@@ -269,8 +275,8 @@ function part2(input: string[]): number {
                 wires.set(inputStr, input);
             }
             wire.source = input;
-        } else if (match = line.match(NOT_RE)) {
-            const inputStr = match.groups!.input;
+        } else if (notMatch) {
+            const inputStr = notMatch.groups!.input;
             let input;
             if (inputStr.match(NUMS)) {
                 input = new Signal(parseInt(inputStr, 10));
@@ -280,10 +286,10 @@ function part2(input: string[]): number {
             }
             const not = new Not(input);
             wire.source = not;
-        } else if (match = line.match(BINARY_RE)) {
+        } else if (binaryMatch) {
             let input1, input2;
-            const input1Str = match.groups!.input1;
-            const input2Str = match.groups!.input2;
+            const input1Str = binaryMatch.groups!.input1;
+            const input2Str = binaryMatch.groups!.input2;
 
             if (input1Str.match(NUMS)) {
                 input1 = new Signal(parseInt(input1Str, 10));
@@ -300,7 +306,7 @@ function part2(input: string[]): number {
             }
 
             let comp;
-            switch (match.groups!.operator) {
+            switch (binaryMatch.groups!.operator) {
                 case 'AND':
                     comp = new And(input1, input2);
                     break;
@@ -314,7 +320,7 @@ function part2(input: string[]): number {
                     comp = new RShift(input1, input2.value);
                     break;
                 default:
-                    throw new Error('Unknown operator: ' + match.groups!.operator + ' in line ' + line);
+                    throw new Error('Unknown operator: ' + binaryMatch.groups!.operator + ' in line ' + line);
             }
             wire.source = comp;
         } else {
