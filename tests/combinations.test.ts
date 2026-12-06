@@ -98,7 +98,7 @@ describe("pick", () => {
                 for (const r of results) {
                     assert.equal(r.length, k);
                     for (let i = 1; i < r.length; i++) {
-                        assert.ok(r[i - 1] < r[i], `[${r}] is not in input order`);
+                        assert.ok(r[i - 1]! < r[i]!, `[${r}] is not in input order`);
                     }
                 }
             }
@@ -122,12 +122,15 @@ describe("pick", () => {
     it("yields independent arrays that don't share state", () => {
         const input = [1, 2, 3];
         const results = [...pick(input, 2)];
-        results[0][0] = 99;
+        const first = results[0];
+        assert.ok(first);
+        first[0] = 99;
         assert.deepEqual(results, [[99, 2], [1, 3], [2, 3]]);
         assert.deepEqual(input, [1, 2, 3]);
 
-        const whole = [...pick(input, 3)];
-        whole[0][0] = 99;
+        const whole = [...pick(input, 3)][0];
+        assert.ok(whole);
+        whole[0] = 99;
         assert.deepEqual(input, [1, 2, 3]);
     });
 
@@ -146,7 +149,9 @@ describe("pick", () => {
             assert.equal(typeof first, "string");
             assert.equal(typeof second, "string");
         }
-        const wide: Tuple<number, number> = [...pick([1, 2, 3], 2 as number)][0];
+        const firstWide = [...pick([1, 2, 3], 2 as number)][0];
+        assert.ok(firstWide);
+        const wide: Tuple<number, number> = firstWide;
         assert.deepEqual(wide, [1, 2]);
     });
 });
