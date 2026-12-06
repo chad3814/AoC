@@ -85,7 +85,7 @@ export async function solve(
             (a, b) => a.index - b.index
         ));
         console.log('freeList:', freeList);
-        const disk = new Array(values.reduce((a, b) => a+b)).fill('.');
+        const disk = Array.from({ length: values.reduce((a, b) => a+b) }, () => '.');
         for (const file of fileList) {
             for (let i = 0; i < file.size; i++) {
                 count += file.id * (file.index + i);

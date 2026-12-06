@@ -25,7 +25,7 @@ export async function solve(
 
     const field: number[][] = [];
     for (let i = 0; i < height; i++) {
-        field.push(new Array(width).fill(0));
+        field.push(Array.from({ length: width }, () => 0));
     }
 
     function dump() {

@@ -96,7 +96,7 @@ function dump(graph: string[][]) {
 function doubleWide(graph: string[][]): string[][] {
     const newGraph: string[][] = [];
     for (let y = 0; y < graph.length; y++) {
-        const newRow = new Array<string>(graph[y].length * 2).fill('.');
+        const newRow = Array.from({ length: graph[y].length * 2 }, () => '.');
         for (let x = 0; x < graph[y].length; x++) {
             if (graph[y][x] === '@') {
                 newRow[x * 2] = '@';

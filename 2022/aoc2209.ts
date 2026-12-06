@@ -8,7 +8,7 @@ function dump(head: number[], tail: number[]) {
     const size = 6;
     const grid: string[][] = [];
     for (let y = size; y >= -size; y--)
-        grid.push(new Array(size).fill("."));
+        grid.push(Array.from({ length: size }, () => "."));
     grid[0][0] = 's';
     grid[tail[1]][tail[0]] = 'T';
     grid[head[1]][head[0]] = 'H';

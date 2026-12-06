@@ -30,7 +30,7 @@ function evaluate(num: number[], operators: Operators[]): number {
 }
 
 function isPossible(calibration: Calibration, numOperators: number): boolean {
-    const operators: Operators[] = new Array(calibration.nums.length - 1).fill(Operators.PLUS);
+    const operators: Operators[] = Array.from({ length: calibration.nums.length - 1 }, () => Operators.PLUS);
     for (let i = 0; i < numOperators**operators.length; i++) {
         const bits = i.toString(numOperators).padStart(operators.length, '0');
         for (let j = 0; j < bits.length; j++) {

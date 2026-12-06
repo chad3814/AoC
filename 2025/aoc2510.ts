@@ -123,7 +123,7 @@ export async function solve(
 
         // BFS with priority queue (Dijkstra's algorithm)
         type State = { joltages: number[], presses: number };
-        const queue: State[] = [{ joltages: new Array(target.length).fill(0), presses: 0 }];
+        const queue: State[] = [{ joltages: Array.from({ length: target.length }, () => 0), presses: 0 }];
         const visited = new Set<string>();
 
         const stateKey = (joltages: number[]) => joltages.join(',');

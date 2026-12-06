@@ -111,9 +111,9 @@ export async function solve(
             wiresByGate.set(gate, out);
         }
     }
-    const xs: Wire[] = new Array<Wire>(44);
-    const ys: Wire[] = new Array<Wire>(44);
-    const zs: Wire[] = new Array<Wire>(45);
+    const xs: Wire[] = [];
+    const ys: Wire[] = [];
+    const zs: Wire[] = [];
     for (const [label, wire] of wires.entries()) {
         if (label[0] == 'x') {
             const num = Number(label.substring(1));

@@ -22,7 +22,7 @@ export async function solve(
             continue;
         }
         for (let L = 1; L <= barcode.length; L++) {
-            const slot: Array<string|null> = Array.from({ length: L}).fill(null);
+            const slot: Array<string|null> = Array.from({ length: L }, () => null);
             let good = true;
             for (let i = 0; i < barcode.length; i++) {
                 const c = barcode[i];

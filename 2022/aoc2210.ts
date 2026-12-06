@@ -43,7 +43,7 @@ export async function solve(
     }
     const screen: string[][] = [];
     for (let i = 0; i < 6; i++) {
-        screen.push(new Array(40).fill("."));
+        screen.push(Array.from({ length: 40 }, () => "."));
     }
     cycle = 0;
     x = 1;

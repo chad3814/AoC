@@ -111,7 +111,7 @@ export async function solve(
                 }
             }
             const dlx = new DLX(names);
-            const space: OneOrZero[] = new Array(names.length).fill(0);
+            const space: OneOrZero[] = Array.from({ length: names.length }, () => 0);
             for (let index = 0; index < shapes.length; index++) {
                 const shape = shapes[index];
                 const count = tree.indexCount[index];

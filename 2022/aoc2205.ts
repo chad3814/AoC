@@ -35,11 +35,8 @@ export async function solve(
     _test: boolean,
     _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
-    const stacks: string[][] = new Array(9);
+    const stacks: string[][] = Array.from({ length: 9 }, () => []);
     const instructions: Instruction[] = [];
-    for (let i = 0; i < 9; i++) {
-        stacks[i] = [];
-    }
     let inStacks = true;
     for (const line of input) {
         if (line.startsWith(' 1')) {
