@@ -6,6 +6,7 @@ type AdditionalInfo = {
 
 type Point = [number, number];
 
+/*
 type Node = {
     type: string;
     point: Point;
@@ -21,6 +22,7 @@ function getDistance(a: Point, b: Point): number {
 function getSlope(a: Point, b: Point): number {
     return (a[1] - b[1]) / (a[0] - b[0]);
 }
+*/
 
 const re = /[A-Za-z0-9]/u;
 
@@ -83,7 +85,7 @@ export async function solve(
         }
         return count;
     }
-    for (const [type, points] of nodes.entries()) {
+    for (const points of nodes.values()) {
         for (let i = 0; i < points.length; i++) {
             const a = points[i];
             const rest = points.slice(i + 1);

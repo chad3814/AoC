@@ -39,6 +39,7 @@ class Machine {
 }
 
 // Helper: count number of 1-bits in a number
+/*
 function popcount(n: number): number {
     let count = 0;
     while (n) {
@@ -47,6 +48,7 @@ function popcount(n: number): number {
     }
     return count;
 }
+*/
 
 export async function solve(
     input: string[],

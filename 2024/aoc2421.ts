@@ -5,7 +5,7 @@ type AdditionalInfo = {
     [key: string]: string;
 };
 
-
+/*
 const keypad = [
     ['7', '8', '9'],
     ['4', '5', '6'],
@@ -16,6 +16,7 @@ const dpad = [
     [' ', '^', 'A'],
     ['<', 'v', '>'],
 ];
+*/
 
 const digitPositions = new Map<string, [number, number]>();
 digitPositions.set('0', [1, 3]);

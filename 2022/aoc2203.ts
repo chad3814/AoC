@@ -7,7 +7,7 @@ type AdditionalInfo = {
 
 type Rucksack = [string, string];
 const A = 'A'.charCodeAt(0);
-const Z = 'Z'.charCodeAt(0);
+const _Z = 'Z'.charCodeAt(0);
 const a = 'a'.charCodeAt(0);
 const z = 'z'.charCodeAt(0);
 function getPriority(item: string) {

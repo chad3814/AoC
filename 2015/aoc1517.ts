@@ -22,7 +22,6 @@ export async function solve(
     _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     const containers: number[] = input.filter(i => i.trim() !== '').map(Number);
-    let total = 0;
     const liters = test ? 25 : 150;
     if (part === 1) {
         return fillContainer(containers, liters);

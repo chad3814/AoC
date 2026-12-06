@@ -45,7 +45,7 @@ export async function solve(
     }
 
     if (part === 1) {
-        const {distances, previous} = dijkstra(maze, start, end);
+        const {distances} = dijkstra(maze, start, end);
         return distances.get(end);
     }
     let prev = count;

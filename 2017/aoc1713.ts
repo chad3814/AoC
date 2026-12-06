@@ -31,10 +31,12 @@ function updateScanner(layer: Layer): void {
     }
 }
 
+/*
 function resetScanner(layer: Layer): void {
     layer.headingDown = true;
     layer.scannerPosition = 0;
 }
+*/
 
 export async function solve(
     input: string[],

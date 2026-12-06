@@ -203,9 +203,9 @@ export async function solve(
 
     const map = new DefaultMap<number, number>(0);
     const keys = [...cheats.entries()].filter(
-        ([k, v]) => v === Number.POSITIVE_INFINITY
+        ([_, v]) => v === Number.POSITIVE_INFINITY
     ).map(
-        ([k, v]) => k
+        ([k, _]) => k
     );
     for (const key of keys)
         cheats.delete(key);

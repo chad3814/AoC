@@ -73,12 +73,10 @@ export async function solve(
     }
 
     let max = 0;
-    let maxChange = '';
     for (const [change, bananas] of changeMap.entries()) {
         const totalBananas = bananas.reduce((t, a) => t + a, 0);
         if (totalBananas > max) {
             max = totalBananas;
-            maxChange = change;
         }
     }
 

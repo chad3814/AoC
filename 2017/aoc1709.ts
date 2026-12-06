@@ -4,13 +4,11 @@ type AdditionalInfo = {
     [key: string]: string;
 };
 
+/*
 type Garbage = {
     str: string;
 };
-
-type Group = {
-    data: (Group|Garbage)[];
-};
+*/
 
 export async function solve(
     input: string[],

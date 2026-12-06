@@ -21,7 +21,9 @@ function transform(digits: string): string {
     return str;
 }
 
+/*
 const CONWAY = 1.303577269034;
+*/
 
 export async function solve(
     input: string[],

@@ -6,54 +6,6 @@ type AdditionalInfo = {
     [key: string]: string;
 };
 
-function dijkstra(p1: PointLike, p2: PointLike, allPoints: Iterable<PointLike>): Path|null {
-    const distances = new DefaultMap<PointLike, number>(Number.POSITIVE_INFINITY);
-    const unvisited = new Set<PointLike>(allPoints);
-    const previous = new Map<PointLike, PointLike[]>();
-    distances.set(p1, 0);
-    while (true) {
-        const node = [...unvisited.keys()].sort(
-            (a, b) => distances.get(a) - distances.get(b)
-        )[0];
-        const distance = distances.get(node);
-
-        if (distance === Number.POSITIVE_INFINITY) {
-            // no path from p1 to p2
-            return null;
-        }
-
-        if (
-            unvisited.size === 0 ||
-            node === p2
-        ) {
-            const path: Path = [];
-            let n = node;
-            while(n !== p1) {
-                const prev = previous.get(n);
-                if (!prev) {
-                    throw new Error('previous missing');
-                }
-                path.unshift(n);
-                n = prev[0];
-            }
-            return path;
-        }
-
-        for (const exit of node.adjacentPoints(Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER, Number.MIN_SAFE_INTEGER, Number.MIN_SAFE_INTEGER)) {
-            const current = distances.get(exit);
-            if (distance + 1 < current) {
-                distances.set(exit, distance + 1);
-                previous.set(exit, [node]);
-            } else if (distance + 1 === current) {
-                const prevs = previous.get(exit)!;
-                prevs.push(node);
-            }
-        }
-        unvisited.delete(node);
-    }
-}
-
-
 export async function solve(
     input: string[],
     part: number,

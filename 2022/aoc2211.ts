@@ -69,7 +69,7 @@ export async function solve(
 ): Promise<string | number> {
     const monkeys: Monkey[] = [];
     const numMonkeys = test ? 4 : 8;
-    let i = 0;
+
     for (let m = 0; m < numMonkeys; m++) {
         const offset = m * 7;
         const items = input[offset + 1].split(":")[1].split(",").map(s => parseInt(s.trim(), 10));
