@@ -1,3 +1,5 @@
+// UP/RIGHT/DOWN/LEFT are intentional aliases of the compass directions.
+/* oxlint-disable typescript/no-duplicate-enum-values */
 export enum Direction {
     NORTH = 0,
     UP = 0,
@@ -8,6 +10,7 @@ export enum Direction {
     WEST = 3,
     LEFT = 3,
 };
+/* oxlint-enable typescript/no-duplicate-enum-values */
 
 export enum Turn {
     LEFT = 0,
