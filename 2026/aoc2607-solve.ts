@@ -1,4 +1,4 @@
-import { AdditionalInfo, NotImplemented } from 'aoc-copilot';
+import { AdditionalInfo } from 'aoc-copilot';
 import type { Equation } from '../utils/gauss';
 import { solveLinear } from '../utils/gauss';
 
