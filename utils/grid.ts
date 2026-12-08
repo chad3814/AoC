@@ -29,3 +29,19 @@ export function rotateGrid<T>(grid: T[][]): T[][] {
     }
     return out;
 }
+
+export function hFlipGrid<T>(grid: T[][]): T[][] {
+    const out: T[][] = [];
+    for (const row of grid) {
+        out.push(row.slice().reverse());
+    }
+    return out;
+}
+
+export function vFlipGrid<T>(grid: T[][]): T[][] {
+    const out: T[][] = [];
+    for (const row of grid.slice().reverse()) {
+        out.push(row.slice());
+    }
+    return out;
+}
