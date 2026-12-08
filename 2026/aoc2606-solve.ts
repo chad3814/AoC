@@ -60,9 +60,9 @@ function getCoords(distanceMap: DefaultMap<Node, number>, xEdge: Node[], yEdge: 
     return [x, y];
 }
 
-function rotateCoords(coords: [number, number], width: number): [number, number] {
+function rotateCoords(coords: [number, number], height: number): [number, number] {
     const y = coords[0];
-    const x = width - coords[1] - 1;
+    const x = height - coords[1] - 1;
     return [x, y];
 }
 
@@ -244,10 +244,10 @@ export async function solve(
         ) {
             return `${targetCoords[0] + ox},${targetCoords[1] + oy}`;
         }
-        n1Coords = rotateCoords(n1Coords, width);
-        n2Coords = rotateCoords(n2Coords, width);
-        n3Coords = rotateCoords(n3Coords, width);
-        targetCoords = rotateCoords(targetCoords, width);
+        n1Coords = rotateCoords(n1Coords, height);
+        n2Coords = rotateCoords(n2Coords, height);
+        n3Coords = rotateCoords(n3Coords, height);
+        targetCoords = rotateCoords(targetCoords, height);
         [width, height] = [height, width];
     }
     n1Coords = flipCoords(n1Coords, width);
@@ -268,10 +268,10 @@ export async function solve(
         ) {
             return `${targetCoords[0] + ox},${targetCoords[1] + oy}`;
         }
-        n1Coords = rotateCoords(n1Coords, width);
-        n2Coords = rotateCoords(n2Coords, width);
-        n3Coords = rotateCoords(n3Coords, width);
-        targetCoords = rotateCoords(targetCoords, width);
+        n1Coords = rotateCoords(n1Coords, height);
+        n2Coords = rotateCoords(n2Coords, height);
+        n3Coords = rotateCoords(n3Coords, height);
+        targetCoords = rotateCoords(targetCoords, height);
         [width, height] = [height, width];
     }
 
