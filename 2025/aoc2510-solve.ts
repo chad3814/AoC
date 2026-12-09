@@ -1,4 +1,6 @@
 import { logger } from "aoc-copilot";
+import { countOnes } from "../utils/count-ones";
+import { memoize } from "../utils/memoize";
 
 type AdditionalInfo = {
     [key: string]: string;
@@ -35,6 +37,104 @@ class Machine {
         } {${this.joltages.join(', ')}}`;
     }
 
+    public lightsToButtonCount(lights: number): number {
+        // Try progressively larger button combinations
+        for (let targetSize = 1; targetSize <= this.buttons.length; targetSize++) {
+            let mask = (1 << targetSize) - 1;
+            const limit = 1 << this.buttons.length;
+            while (mask < limit) {
+                // Press buttons indicated by the mask
+                this.reset();
+                for (let i = 0; i < this.buttons.length; i++) {
+                    if (mask & (1 << i)) {
+                        this.toggle(this.buttons[i]!);
+                    }
+                }
+
+                if (this.state === lights) {
+                    return targetSize;
+                }
+
+                // Gosper's hack: generate next mask with same popcount
+                const c = mask & -mask;
+                const r = mask + c;
+                mask = (((r ^ mask) >>> 2) / c) | r;
+            }
+        }
+        return -1;
+    }
+
+    private cache = new Map<string, number>();
+    public joltTree(joltages: number[]): number {
+        const key = joltages.join(',');
+        let v = this.cache.get(key);
+        if (!v) {
+            v = this.joltTreeInner(joltages);
+            this.cache.set(key, v);
+        }
+        return v;
+    }
+
+    private joltTreeInner(joltages: number[]): number {
+        if (joltages.every(j => j === 0)) {
+            return 0;
+        }
+        if (joltages.some(j => j < 0)) {
+            throw new Error('negative joltage');
+        }
+
+        const desired = joltages.map(
+            (v, i) => ((v % 2) << i)
+        ).reduce(
+            (v, i) => v + i
+        );
+        const counts: number[] = [];
+
+        if (desired === 0) {
+            counts.push(2 * this.joltTree(joltages.map(j => j/2)));
+        }
+
+        //console.log(`joltTree: ${desired.toString(2).padStart(joltages.length, '0').split('').reverse().join('')} - [ ${joltages.join(', ')} ]`);
+        // Try progressively larger button combinations
+        for (let targetSize = 1; targetSize <= this.buttons.length; targetSize++) {
+            let mask = (1 << targetSize) - 1;
+            const limit = 1 << this.buttons.length;
+            while (mask < limit) {
+                let state = 0;
+                // Press buttons indicated by the mask
+                for (let i = 0; i < this.buttons.length; i++) {
+                    if (mask & (1 << i)) {
+                        state ^= this.buttons[i]!
+                    }
+                }
+                if (desired === state) {
+                    const jolts = joltages.slice();
+                    for (let i = 0; i < this.buttons.length; i++) {
+                        if (mask & (1 << i)) {
+                            for (let j = 0; j < jolts.length; j++) {
+                                if (this.buttons[i]! & (1 << j)) {
+                                    jolts[j]!--;
+                                }
+                            }
+                        }
+                    }
+                    if (jolts.every(j => j >= 0)) {
+                        counts.push(countOnes(mask) + 2 * this.joltTree(jolts.map(j => j / 2)));
+                    }
+                }
+
+                // Gosper's hack: generate next mask with same popcount
+                const c = mask & -mask;
+                const r = mask + c;
+                mask = (((r ^ mask) >>> 2) / c) | r;
+            }
+        }
+        if (counts.length === 0) {
+            return Number.POSITIVE_INFINITY;
+        }
+        return Math.min(...counts);
+    }
+
     private state = 0;
 }
 
@@ -53,7 +153,7 @@ function popcount(n: number): number {
 export async function solve(
     input: string[],
     part: number,
-    test: boolean,
+    _test: boolean,
     _additionalInfo?: AdditionalInfo,
 ): Promise<string | number> {
     const machines: Machine[] = [];
@@ -89,97 +189,22 @@ export async function solve(
     let total = 0;
     if (part === 1) {
         for (const machine of machines) {
-            let found = false;
-
-            // Try progressively larger button combinations
-            for (let targetSize = 1; targetSize <= machine.buttons.length && !found; targetSize++) {
-                let mask = (1 << targetSize) - 1;
-                const limit = 1 << machine.buttons.length;
-                while (mask < limit) {
-                    // Press buttons indicated by the mask
-                    machine.reset();
-                    for (let i = 0; i < machine.buttons.length; i++) {
-                        if (mask & (1 << i)) {
-                            machine.toggle(machine.buttons[i]!);
-                        }
-                    }
-
-                    if (machine.check()) {
-                        logger.log(machine.toString(), '=>', targetSize);
-                        total += targetSize;
-                        found = true;
-                        break; // Found minimum for this machine
-                    }
-
-                    // Gosper's hack: generate next mask with same popcount
-                    const c = mask & -mask;
-                    const r = mask + c;
-                    mask = (((r ^ mask) >>> 2) / c) | r;
-                }
+            const count = machine.lightsToButtonCount(machine.desired);
+            if (count < 0) {
+                throw new Error('failed to find button combo');
             }
+            total += count;
         }
         return total;
     }
 
-    type State = { joltages: number[], presses: number };
-    const joltageNeeded = (state: State, target: number[]) => target.reduce(
-        (acc, t, i) => acc + t - state.joltages[i]!,
-        0
-    )
-    for (const machine of machines) {
-        const target = machine.joltages;
-
-        // BFS with priority queue (Dijkstra's algorithm)
-        const queue: State[] = [{ joltages: Array.from({ length: target.length }, () => 0), presses: 0 }];
-        const visited = new Set<string>();
-
-        const stateKey = (joltages: number[]) => joltages.join(',');
-        visited.add(stateKey(queue[0]!.joltages));
-
-        let found = false;
-
-        while (queue.length > 0 && !found) {
-            // Get state with minimum presses that need the least joltage
-            queue.sort((a, b) => {
-                if (a.presses !== b.presses) {
-                    return a.presses - b.presses;
-                }
-                return joltageNeeded(b, target) - joltageNeeded(a, target);
-            });
-
-            const state = queue.shift()!;
-
-            // Check if we reached target
-            if (state.joltages.every((v, i) => v === target[i])) {
-                total += state.presses;
-                found = true;
-                if (test) logger.log(`Found solution: ${state.presses} presses`);
-                break;
-            }
-
-            // Try pressing each button
-            for (const button of machine.numericButtons) {
-                const next = [...state.joltages];
-
-                // Apply button press
-                for (const pos of button) {
-                    next[pos]!++;
-                }
-
-                // Only continue if no position exceeds target
-                if (next.every((v, i) => v <= target[i]!)) {
-                    const key = stateKey(next);
-                    if (!visited.has(key)) {
-                        visited.add(key);
-                        queue.push({ joltages: next, presses: state.presses + 1 });
-                    }
-                }
-            }
-        }
-
-        if (!found) {
-            logger.error(`No solution found for machine`);
-        }
+    for (let i = 0; i < machines.length; i++) {
+        const machine = machines[i]!;
+        console.log(`machine ${i}`);
+        const joltages = machine.joltages.slice();
+        const count = machine.joltTree(joltages);
+        console.log(`::: Total ${count} :::\n`);
+        total += count;
     }
     return total;
 }
