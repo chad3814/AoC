@@ -60,11 +60,11 @@ export async function solve(
     for (const line of input) {
         if (line.trim() === '') continue;
         const matches = line.match(RE);
-        if (!matches?.groups?.lights || !matches.groups.buttons || !matches.groups.joltages) {
+        if (!matches?.groups?.['lights'] || !matches.groups['buttons'] || !matches.groups['joltages']) {
             console.error('line did not match', line);
             throw new Error('line did not match');
         }
-        const lights = matches.groups.lights.split('').map(l => l === '#');
+        const lights = matches.groups['lights'].split('').map(l => l === '#');
         const desired = lights.map(
             (v, i) => v ? (1 << i) : 0
         ).reduce(
@@ -73,7 +73,7 @@ export async function solve(
 
         const buttons: number[] = [];
         const numericButtons: number[][] = [];
-        for (const buttonStr of matches.groups.buttons.split(' ')) {
+        for (const buttonStr of matches.groups['buttons'].split(' ')) {
             if (!buttonStr || buttonStr.trim() === '') continue;
             const indexes = buttonStr.replace('(', '').replace(')', '').split(',').map(Number);
             numericButtons.push(indexes);
@@ -83,7 +83,7 @@ export async function solve(
                 (v, i) => v + i
             ));
         }
-        const joltages = matches.groups.joltages.split(',').map(Number);
+        const joltages = matches.groups['joltages'].split(',').map(Number);
         machines.push(new Machine(desired, buttons, joltages, numericButtons));
     }
     let total = 0;
@@ -100,7 +100,7 @@ export async function solve(
                     machine.reset();
                     for (let i = 0; i < machine.buttons.length; i++) {
                         if (mask & (1 << i)) {
-                            machine.toggle(machine.buttons[i]);
+                            machine.toggle(machine.buttons[i]!);
                         }
                     }
 
@@ -120,22 +120,33 @@ export async function solve(
         }
         return total;
     }
+
+    type State = { joltages: number[], presses: number };
+    const joltageNeeded = (state: State, target: number[]) => target.reduce(
+        (acc, t, i) => acc + t - state.joltages[i]!,
+        0
+    )
     for (const machine of machines) {
         const target = machine.joltages;
 
         // BFS with priority queue (Dijkstra's algorithm)
-        type State = { joltages: number[], presses: number };
         const queue: State[] = [{ joltages: Array.from({ length: target.length }, () => 0), presses: 0 }];
         const visited = new Set<string>();
 
         const stateKey = (joltages: number[]) => joltages.join(',');
-        visited.add(stateKey(queue[0].joltages));
+        visited.add(stateKey(queue[0]!.joltages));
 
         let found = false;
 
         while (queue.length > 0 && !found) {
-            // Get state with minimum presses (priority queue - simple sort for now)
-            queue.sort((a, b) => a.presses - b.presses);
+            // Get state with minimum presses that need the least joltage
+            queue.sort((a, b) => {
+                if (a.presses !== b.presses) {
+                    return a.presses - b.presses;
+                }
+                return joltageNeeded(b, target) - joltageNeeded(a, target);
+            });
+
             const state = queue.shift()!;
 
             // Check if we reached target
@@ -152,11 +163,11 @@ export async function solve(
 
                 // Apply button press
                 for (const pos of button) {
-                    next[pos]++;
+                    next[pos]!++;
                 }
 
                 // Only continue if no position exceeds target
-                if (next.every((v, i) => v <= target[i])) {
+                if (next.every((v, i) => v <= target[i]!)) {
                     const key = stateKey(next);
                     if (!visited.has(key)) {
                         visited.add(key);
