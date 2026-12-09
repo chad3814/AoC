@@ -62,33 +62,33 @@ function getShapeArea(shape: Shape): number {
     return area;
 }
 
-function dumpShape(shape: Shapes): void {
-    const maxY = Math.max(...shape.map(s => s.length));
-    const first: string[] = Array.from({ length: maxY }, () => '' );
-    const second: string[] = Array.from({ length: maxY }, () => '');
-    for (let i = 0; i < shape.length; i++) {
-        const s = shape[i]!;
-        for (let y = 0; y < maxY; y++) {
-            if (s.length > y) {
-                if (i < 4) {
-                    first[y] += s[y]!.join('') + '   ';
-                } else {
-                    second[y] += s[y]!.join('') + '   ';
-                }
-            } else {
-                const l = ' '.repeat(s[0]!.length) + '   ';
-                if (i < 4) {
-                    first[y] += l;
-                } else {
-                    second[y] += l;
-                }
-            }
-        }
-    }
-    console.log(first.join('\n'));
-    console.log('\n---\n');
-    console.log(second.join('\n'));
-}
+// function dumpShape(shape: Shapes): void {
+//     const maxY = Math.max(...shape.map(s => s.length));
+//     const first: string[] = Array.from({ length: maxY }, () => '' );
+//     const second: string[] = Array.from({ length: maxY }, () => '');
+//     for (let i = 0; i < shape.length; i++) {
+//         const s = shape[i]!;
+//         for (let y = 0; y < maxY; y++) {
+//             if (s.length > y) {
+//                 if (i < 4) {
+//                     first[y] += s[y]!.join('') + '   ';
+//                 } else {
+//                     second[y] += s[y]!.join('') + '   ';
+//                 }
+//             } else {
+//                 const l = ' '.repeat(s[0]!.length) + '   ';
+//                 if (i < 4) {
+//                     first[y] += l;
+//                 } else {
+//                     second[y] += l;
+//                 }
+//             }
+//         }
+//     }
+//     console.log(first.join('\n'));
+//     console.log('\n---\n');
+//     console.log(second.join('\n'));
+// }
 
 const RE = /(?<width>\d+)x(?<height>\d+): (?<indexes>(\d+)( \d+)*)/u;
 
