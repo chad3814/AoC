@@ -1,7 +1,9 @@
+import { Id, IdMap, IdSet } from "./id";
 type Params =readonly unknown[];
 
-export interface Memoable {
+export interface Memoable extends Id{
     toMemo(): string;
+    id: string;
 }
 type Keyable = object | string | number | boolean | bigint | symbol | null | undefined;
 
@@ -22,12 +24,16 @@ function key<T>(x: T): string {
     return '{' + [...entries].map(key).join(';') + '}';
 }
 
-export function memoize<This, T extends Params, R>(
+type MemoFunc<T extends Params, R> = ((...args: T) => R);
+
+export function memoize<This extends Id, T extends Params, R>(
     numArg = Number.POSITIVE_INFINITY
-): (func: (...args: T)=>R) => (this: This, ...args: T) => R {
-    return (func: (...args: T) => R) => {
-        const map = new Map<string, R>();
+): (func: MemoFunc<T, R>) => (this: This, ...args: T) => R {
+    return (func: MemoFunc<T, R>) => {
+        const m = new Map<string, Map<string, R>>();
         return function(this: This, ...args: T) {
+            const map = m.get(this.id) ?? new Map<string, R>();
+            m.set(this.id, map);
             const k = key(args.slice(0, numArg));
             let ret = map.get(k);
             if (ret) {
@@ -40,13 +46,16 @@ export function memoize<This, T extends Params, R>(
     }
 }
 
-export class MemoSet<T extends Memoable> extends Set<T> implements Memoable {
+export class MemoSet<T extends Memoable> extends IdSet<T> implements Memoable {
+    constructor(iter: Iterable<T>) {
+        super(iter);
+    }
     toMemo(): string {
         return `ms${[...super.values()].map(v => v.toMemo()).sort().join(',')}`;
     }
 }
 
-export class MemoMap<T, U> extends Map<T, U> implements Memoable {
+export class MemoMap<T, U> extends IdMap<T, U> implements Memoable {
     toMemo(): string {
         const map = new Map<string,string>();
         for (const [k, v] of super.entries()) {

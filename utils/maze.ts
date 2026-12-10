@@ -1,15 +1,19 @@
+import { randomUUID } from "node:crypto";
 import { DefaultMap } from "./default-map";
 import { Direction, OppositeDirection } from "./direction";
+import { Id, IdClass } from "./id";
 import { LinkedList } from "./list-class";
 import { Memoable, memoize } from "./memoize";
 import { Point } from "./point";
 
-export class MazeNode implements Memoable {
+export class MazeNode extends IdClass implements Memoable {
     constructor(
         public value: string,
         public readonly point: Point,
         public facing: Direction = Direction.NORTH
-    ) {}
+    ) {
+        super();
+    }
 
     public exits: {
         node: MazeNode;
@@ -32,6 +36,7 @@ export class Maze extends LinkedList<MazeNode> implements Memoable {
         this._height = lines.length;
         this._width = lines[0]!.length;
         this._isWeighted = weighted;
+        this._impassable = impassable;
 
         if (weighted)
             this.parseWeighted(lines, impassable);
@@ -129,6 +134,23 @@ export class Maze extends LinkedList<MazeNode> implements Memoable {
         }
     }
 
+    public override toString(): string {
+        let lines: string[] = [];
+        for (let y = 0; y < this._height; y++) {
+            let line = '';
+            for (let x = 0; x < this._width; x++) {
+                const n = this.getNode(Point.p(x, y));
+                if (n) {
+                    line += n.value;
+                } else {
+                    line += this._impassable;
+                }
+            }
+            lines.push(line);
+        }
+        return lines.join('\n');
+    }
+
     public toMemo(): string {
         return `m{${this.width},${this.height},${this.length},${this._isWeighted},[${this.head?.value.toMemo()},${this.tail?.value.toMemo()}]}`;
     }
@@ -136,6 +158,7 @@ export class Maze extends LinkedList<MazeNode> implements Memoable {
     private _width: number;
     private _height: number;
     private _isWeighted: boolean;
+    private _impassable: string;
 
     private parseWeighted(lines: string[], impassable: string) {
         for (let y = 0; y < lines.length; y++) {

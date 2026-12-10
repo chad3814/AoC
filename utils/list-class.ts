@@ -1,8 +1,11 @@
+import { IdClass } from "./id";
+
 export class EmptyListError extends Error {}
 export class WrongListError extends Error {}
 
-export class Node<T> {
+export class Node<T> extends IdClass{
     constructor(public value: T, public readonly linkedList: LinkedList<T>) {
+        super();
         this.next = null;
         this.prev = null;
         this.visited = false;
@@ -12,12 +15,13 @@ export class Node<T> {
     public visited: boolean;
 };
 
-export class LinkedList<T> {
+export class LinkedList<T> extends IdClass {
     public head: Node<T> | null = null;
     public tail: Node<T> | null = null;
     public get length() { return this._length; }
 
     constructor(nodesOrValues?: Iterable<Node<T>|T>) {
+        super();
         if (nodesOrValues) {
             for (const node of nodesOrValues) {
                 if (node instanceof Node) {
@@ -255,7 +259,7 @@ export class LinkedList<T> {
         return null;
     }
 
-    toString(separator = ','): string {
+    override toString(separator = ','): string {
         let str = '';
         let first = true;
         for (const node of this) {
