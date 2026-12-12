@@ -19,11 +19,11 @@ export class NumericDefaultMap<K> extends DefaultMap<K, number> {
         super(defaultValue, entries);
     }
 
-    increment(key: K) {
-        this.set(key, this.get(key) + 1);
+    increment(key: K, val = 1) {
+        this.set(key, this.get(key) + val);
     }
 
-    decrement(key: K) {
-        this.set(key, this.get(key) - 1);
+    decrement(key: K, val = 1) {
+        this.set(key, this.get(key) - val);
     }
 }
