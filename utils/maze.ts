@@ -5,6 +5,10 @@ import { LinkedList } from "./list-class";
 import { Memoable, memoize } from "./memoize";
 import { Point } from "./point";
 
+export type MazeNodeExit = {
+    node: MazeNode;
+    cost: number;
+};
 export class MazeNode extends IdClass implements Memoable {
     constructor(
         public value: string,
@@ -14,10 +18,13 @@ export class MazeNode extends IdClass implements Memoable {
         super();
     }
 
-    public exits: {
-        node: MazeNode;
-        cost: number;
-    }[] = [];
+    public exits: MazeNodeExit[] = [];
+    public directionalExits: {
+        U?: number | undefined;
+        L?: number | undefined;
+        D?: number | undefined;
+        R?: number | undefined;
+    } = {};
 
     public visited = false;
 
@@ -26,6 +33,20 @@ export class MazeNode extends IdClass implements Memoable {
     }
 };
 
+export type DijkstraReturn = {
+    distances: Map<MazeNode, number>;
+    previous: Map<MazeNode, MazeNode[]>;
+};
+
+type DirPoint = ['U'|'L'|'D'|'R', Point];
+function getSurroundingPoints(x: number, y: number): [DirPoint, DirPoint, DirPoint, DirPoint] {
+    return [
+        ['U', Point.p(x, y-1)],
+        ['L', Point.p(x-1, y)],
+        ['D', Point.p(x, y+1)],
+        ['R', Point.p(x+1, y)],
+    ];
+}
 export class Maze extends LinkedList<MazeNode> implements Memoable {
     get width() { return this._width; }
     get height() { return this._height; }
@@ -61,8 +82,8 @@ export class Maze extends LinkedList<MazeNode> implements Memoable {
         return true;
     }
 
-    @memoize(2)
-    dijkstra(start: MazeNode, end?: MazeNode) {
+    @memoize<Maze, [MazeNode, MazeNode?], DijkstraReturn>(2)
+    dijkstra(start: MazeNode, end?: MazeNode): DijkstraReturn {
         const distances = new DefaultMap<MazeNode, number>(Number.POSITIVE_INFINITY);
         const unvisited = new Set<MazeNode>(this.values());
         const previous = new Map<MazeNode, MazeNode[]>();
@@ -226,28 +247,21 @@ export class Maze extends LinkedList<MazeNode> implements Memoable {
         }
         for (const {value: node} of this) {
             const {point} = node;
-            const {x, y} = point;
-            for(const point of [
-                Point.p(x, y - 1),
-                Point.p(x + 1, y),
-                Point.p(x, y + 1),
-                Point.p(x - 1, y)
-            ]) {
+            for (const [dir, p] of getSurroundingPoints(point.x, point.y)) {
                 if (
-                    validMazePoint(lines, point) &&
-                    lines[point.y]![point.x] !== impassable
+                    validMazePoint(lines, p) &&
+                    lines[p.y]![p.x] !== impassable
                 ) {
-                    const en = this.find(
-                        ({value}) => value.point === point
-                    );
-                    if (!en) {
+                    const exitNode = this.getNode(p);
+                    if (!exitNode) {
                         throw new Error('Missing Node');
                     }
-                    const exitNode = en.value;
+                    const idx = node.exits.length;
                     node.exits.push({
                         node: exitNode,
                         cost: 1,
                     });
+                    node.directionalExits[dir] = idx;
                 }
             }
         }
