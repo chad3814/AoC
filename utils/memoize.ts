@@ -1,9 +1,7 @@
-import { Id, IdMap, IdSet } from "./id";
 type Params =readonly unknown[];
 
-export interface Memoable extends Id{
+export interface Memoable {
     toMemo(): string;
-    id: string;
 }
 type Keyable = object | string | number | boolean | bigint | symbol | null | undefined;
 
@@ -26,36 +24,38 @@ function key<T>(x: T): string {
 
 type MemoFunc<T extends Params, R> = ((...args: T) => R);
 
-export function memoize<This extends Id, T extends Params, R>(
+export function memoize<This, T extends Params, R>(
     numArg = Number.POSITIVE_INFINITY
 ): (func: MemoFunc<T, R>) => (this: This, ...args: T) => R {
     return (func: MemoFunc<T, R>) => {
-        const m = new Map<string, Map<string, R>>();
+        // methods get one cache per instance (dropped when the instance is
+        // garbage collected); plain functions share a single cache
+        const shared = new Map<string, R>();
+        const perObject = new WeakMap<object, Map<string, R>>();
         return function(this: This, ...args: T) {
-            const map = m.get(this.id) ?? new Map<string, R>();
-            m.set(this.id, map);
-            const k = key(args.slice(0, numArg));
-            let ret = map.get(k);
-            if (ret) {
-                return ret;
+            let map = shared;
+            if (typeof this === 'object' && this !== null) {
+                map = perObject.get(this) ?? new Map<string, R>();
+                perObject.set(this, map);
             }
-            ret = func.call(this, ...args);
+            const k = key(args.slice(0, numArg));
+            if (map.has(k)) {
+                return map.get(k) as R;
+            }
+            const ret = func.call(this, ...args);
             map.set(k, ret);
             return ret;
         }
     }
 }
 
-export class MemoSet<T extends Memoable> extends IdSet<T> implements Memoable {
-    constructor(iter: Iterable<T>) {
-        super(iter);
-    }
+export class MemoSet<T extends Memoable> extends Set<T> implements Memoable {
     toMemo(): string {
         return `ms${[...super.values()].map(v => v.toMemo()).sort().join(',')}`;
     }
 }
 
-export class MemoMap<T, U> extends IdMap<T, U> implements Memoable {
+export class MemoMap<T, U> extends Map<T, U> implements Memoable {
     toMemo(): string {
         const map = new Map<string,string>();
         for (const [k, v] of super.entries()) {

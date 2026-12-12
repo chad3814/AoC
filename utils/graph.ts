@@ -1,7 +1,7 @@
 import { Direction, DirectionOffset } from "./direction";
 import { LinkedList, Node } from "./list-class";
 
-export type GraphNode<T> = Omit<Node<T>, 'next'|'prev'|'linkedList'>  & {
+export type GraphNode<T> = Omit<Node<T>, 'next'|'prev'|'linkedList'|'id'>  & {
     nodes: GraphNode<T>[];
     x: number;
     y: number;

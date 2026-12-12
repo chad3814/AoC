@@ -13,7 +13,7 @@ export class IdClass implements Id {
 }
 
 export class IdSet<T> extends Set<T> implements Id {
-    constructor(iter: Iterable<T>) {
+    constructor(iter?: Iterable<T>) {
         super(iter);
         this.__id = randomUUID();
     }
@@ -22,7 +22,7 @@ export class IdSet<T> extends Set<T> implements Id {
 }
 
 export class IdMap<K, V> extends Map<K, V> implements Id {
-    constructor(iter: Iterable<[K, V]>) {
+    constructor(iter?: Iterable<[K, V]>) {
         super(iter);
         this.__id = randomUUID();
     }

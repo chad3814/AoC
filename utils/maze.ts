@@ -1,7 +1,6 @@
-import { randomUUID } from "node:crypto";
 import { DefaultMap } from "./default-map";
 import { Direction, OppositeDirection } from "./direction";
-import { Id, IdClass } from "./id";
+import { IdClass } from "./id";
 import { LinkedList } from "./list-class";
 import { Memoable, memoize } from "./memoize";
 import { Point } from "./point";
