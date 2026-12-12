@@ -8,10 +8,10 @@ run(__filename, solve, options, {
     part1length: 3,
     inputs: {
         selector: 'code',
-        indexes: [8,37,38,8,38],
+        indexes: [8,37,38,37,8,38],
     },
     answers: {
         selector: 'code',
-        indexesOrLiterals: [35,36,39,44,46]
+        indexesOrLiterals: [35,36,39,36,44,46]
     }
 });
